@@ -1,12 +1,17 @@
 <div align="center">
 
-# 观象笔记
+# 观象笔记 3.0
 
 **六卷图解教材 · 双模式离线应用 · 多模态 AI 技能**
 
-[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.4.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
+[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v3.0.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
 
 </div>
+
+[![3.0 桌面研习台，左侧切换六卷，右侧按问题选用起法](docs/desktop.jpg)](docs/desktop.jpg)
+
+从零开始可以先看合订本第 4 页。认清三根爻线后，再读第 7 页的两组互卦。想跟着程序复算，选择梅花易数，切到教学模式，再点「载入原例」。
+
 
 | 简洁模式 · 看结果 | 教学模式 · 看推导 |
 |:---:|:---:|
@@ -17,9 +22,10 @@
 
 | 平台 | 下载 | 打开方式 |
 | --- | --- | --- |
-| Windows | [EXE 2.4](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Windows-2.4.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
-| Android | [APK 2.4](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Android-2.4.apk) | Android 8.0 起，需要较新的系统 WebView |
-| Linux | [tar.gz 2.4](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Linux-2.4.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
+| 单文件网页 | [离线 HTML](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang.html) | 下载后用浏览器打开，已内嵌运行资源 |
+| Windows | [EXE 3.0](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Windows-3.0.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
+| Android | [APK 3.0](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Android-3.0.apk) | Android 8.0 起，需要较新的系统 WebView |
+| Linux | [tar.gz 3.0](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Linux-3.0.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
 
 [从源码构建](app/BUILD.md) · [版本记录与校验值](https://github.com/zhe293/guanxiang-skill/releases)
 
@@ -42,11 +48,11 @@
 
 [下载合参版 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/skill-v2.5.0/guanxiang-skill-2.5.zip) · [参数和示例](guanxiang/SKILL.md#多法合参)
 
-试问「$guanxiang 以公历 2017 年 9 月 28 日 20:43 起问婚姻，三法互证，列出分歧」。支持办事、财运、婚姻和住宅。梅花、小六壬和奇门分别列依据，八字与实测朝向作背景。标签是对照约定，不能证明预测准确性。应用和 PDF 仍为 2.4。
+试问「$guanxiang 以公历 2017 年 9 月 28 日 20:43 起问婚姻，三法互证，列出分歧」。支持办事、财运、婚姻和住宅。梅花、小六壬和奇门分别列依据，八字与实测朝向作背景。标签是对照约定，不能证明预测准确性。应用可分别复算，自动合参由 Skill 提供。PDF 第 97–98 页有同题对读示例。
 
-### 2.4 进阶组合
+### 进阶组合
 
-[进阶讲义全文](guanxiang/references/advanced.md) · [下载独立 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/guanxiang-skill-2.4.zip)
+[进阶讲义全文](guanxiang/references/advanced.md)
 
 - 梅花记录生体、克体在用、互、变中的位置。阳宅排除门占区并列出房间候选。麻衣神相增加相邻原图对照。
 - 小六壬按三位、双位、单神查读，附神煞盘三十组课件索引与兄弟盘条件表。
@@ -62,21 +68,29 @@
 | P90 开店 | 1980-02-14 09:30 → 子平 → 流年对照 → 2020 | 丁对庚子，主运正财、辅运正官。年支按本支阴阳五行比较 |
 | P165–168 同盘换题 | 2017-09-28 20:43 → 奇门 → 婚姻 / 财运 / 住宅 | 五合癸在兑七，问财看本人离九，问厨房另查丙、壬 |
 
-规则依据原课音频转写和部分课件 OCR 整理，例题为抽检。P58 缺明确分项时标出空缺，P68 三位优先，P73 重叠条目并列，奇门仅解读已整理的象义。尺面个别字按转写整理，家具用途按 P50 画面列举。PDF 保留正文页码，附录从第 208 页开始。
+规则依据原课音频转写和部分课件 OCR 整理，例题为抽检。P58 缺明确分项时标出空缺，P68 三位优先，P73 重叠条目并列，奇门仅解读已整理的象义。尺面个别字按转写整理，家具用途按 P50 画面列举。按原课 P 号回查，旧版页码已更换。
 
 | 奇门 · 五合取宫 | 八字 · 财星定位 | 小六壬 · 寻物 |
 |:---:|:---:|:---:|
 | [![奇门](docs/app4.jpg)](docs/app4.jpg) | [![四柱](docs/app3.jpg)](docs/app3.jpg) | [![寻物](docs/app2.jpg)](docs/app2.jpg) |
 
-## 墨印本 · 220 页
+## 图解研习本 · 98 页
 
-[下载完整 PDF](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Complete.pdf) · [单独下载六卷](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.4.0)
+[下载合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Complete.pdf)　｜　[查看书稿与绘图源码](book/)
 
-| 封面 | 梅花 · 读爻 | 小六壬 · 掌诀 | 奇门 · 九宫 |
-|:---:|:---:|:---:|:---:|
-| [![封面](docs/page1.jpg)](docs/page1.jpg) | [![读爻](docs/page5.jpg)](docs/page5.jpg) | [![掌诀](docs/page66.jpg)](docs/page66.jpg) | [![九宫](docs/page135.jpg)](docs/page135.jpg) |
+正文由音频转写、课件文字识别和课例复算整理。新版 PDF 去掉了全部 342 张视频截图，改用可缩放的矢量图、表格和分步说明。每卷末尾保留分集摘要，点标题从头看，点时间回看片段。应用教学模式仍保留原课图像供对照。
 
-全书按原合集编号编排，含 171 课摘要和 342 张课图。点分卷目录跳到对应章节，点图旁时间回看原视频。课文由机器转写结合板书整理，未逐句人工听校。
+| 封面 | 从六爻取互卦 · 第 7 页 | 二十四山 · 第 21 页 |
+|:---:|:---:|:---:|
+| [![合订本](docs/page1.jpg)](docs/page1.jpg) | [![两组互卦](docs/page5.jpg)](docs/page5.jpg) | [![二十四山](docs/page19.jpg)](docs/page19.jpg) |
+
+| 掌上六位 · 第 37 页 | 十神关系 · 第 54 页 | 九宫全盘 · 第 74 页 |
+|:---:|:---:|:---:|
+| [![六位图](docs/page66.jpg)](docs/page66.jpg) | [![十神对照](docs/page49.jpg)](docs/page49.jpg) | [![阴遁二局](docs/page135.jpg)](docs/page135.jpg) |
+
+### 下载分册
+
+[梅花易数](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Vol01.pdf)　·　[阳宅风水](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Vol02.pdf)　·　[道传小六壬](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Vol03.pdf)　·　[子平八字](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Vol04.pdf)　·　[奇门遁甲](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Vol05.pdf)　·　[麻衣神相](https://github.com/zhe293/guanxiang-skill/releases/download/v3.0.0/Guanxiang-Vol06.pdf)
 
 ## 安装技能
 
@@ -109,7 +123,7 @@ echo '{"date":"2017-09-28","time":"20:43","method":"qimen"}' | node guanxiang/sc
 node --test tests/smoke.cjs
 ```
 
-日期支持 1901 至 2099 年。可选 meihua、liuren、bazi、qimen，也可用 all 批量计算。阳宅山向和报数起卦可不用日期。字段、口径与图像标注的坐标规则见 [技能说明](guanxiang/SKILL.md)。
+日期支持 1901 至 2099 年。可选 meihua、liuren、bazi、qimen，也可用 all 批量计算，或用 compare 按场景合参。阳宅山向和报数起卦可不用日期。字段、口径与图像标注的坐标规则见 [技能说明](guanxiang/SKILL.md)。
 
 标注脚本读取模型生成的坐标配置。以下命令需要自己提供图片和 JSON。
 

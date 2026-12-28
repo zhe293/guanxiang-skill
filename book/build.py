@@ -1,0 +1,313 @@
+"""Generate the seven reading editions. Run from book/ with Python 3.9+ and PyMuPDF."""
+import fitz as z, math, json,re,os,sys
+from pathlib import Path as P
+out=P(sys.argv[1] if len(sys.argv)>1 else 'dist');out.mkdir(exist_ok=True)
+read=lambda f:P(f).read_text(encoding='utf-8-sig')
+load=lambda f:json.loads(read(f))
+courses=load('index.json');rooms,lost=load('tables.json')
+vol=['合参','梅花易数','阳宅风水','道传小六壬','子平八字','奇门遁甲','麻衣神相']
+cn='〇一二三四五六七八九'
+chapters=[l.split('|') for f in ['chapters.txt','later.txt'] for l in read(f).splitlines() if l]
+examples=load('examples.json')
+for v,section in zip([1,2,3,3,3,4,4,4,5,5,5,6],read('../guanxiang/references/advanced.md').split('\n## ')[1:]):
+ head,rest=section.split('\n',1);t,r=head.rsplit(' · ',1)
+ rows=[[a.strip(),b.strip()] for a,b in re.findall(r'\*\*(.*?)\*\*\s*([^\n]+)',rest)]
+ assert rows
+ examples.append([v,t,r,rows])
+def C(s):return tuple(i/255 for i in bytes.fromhex(s))
+ink,red,light,paper,grey,line,rose=[C(x) for x in ['1b2021','a7382c','edf0ed','fffefa','545e5d','c9ceca','f7e7e1']]
+files=[P(os.getenv('FONT_DIR','C:/Windows/Fonts'))/x for x in ('msyh.ttc','simkai.ttf')]
+fonts=[z.Font(fontfile=str(x)) for x in files]
+def width(t,n,f=0):return fonts[f].text_length(str(t),fontsize=n)
+def text(x,y,t,n=13,c=ink,f=0,align=0,m=510):
+ t=str(t);n=min(n,n*m/max(width(t,n,f),1));x-=width(t,n,f)*align
+ assert 0<=x and x+width(t,n,f)<596 and y<839,(len(d),x,y,t)
+ p.insert_text((x,y),t,fontname='F'+str(f),fontfile=str(files[f]),fontsize=n,color=c)
+def mid(x,y,t,n=13,c=ink,m=510):text(x,y,t,n,c,0,.5,m)
+def rect(x,y,w,h,c):p.draw_rect((x,y,x+w,y+h),color=None,fill=c)
+def stroke(a,b,c=ink,w=1):p.draw_line(a,b,color=c,width=w)
+def circle(x,y,r,c=ink,fill=None,w=1):p.draw_circle((x,y),r,color=c,fill=fill,width=w)
+def arrow(a,b,c=red,w=1.6):
+ stroke(a,b,c,w);ang=math.atan2(b[1]-a[1],b[0]-a[0])
+ for s in [-.55,.55]:stroke(b,(b[0]-7*math.cos(ang+s),b[1]-7*math.sin(ang+s)),c,w)
+def lines(t,n,m=494):
+ a=[];s=''
+ for ch in t:
+  if width(s+ch,n)>m:
+   if ch in '。，、；！？”）’：' or s[-1] in '“（‘':a.append(s[:-1]);s=s[-1]
+   else:a.append(s);s=''
+  s+=ch
+ return a+[s]
+def para(t,y,n=13,x=49,m=494):
+ for l in lines(t,n,m):text(x,y,l,n);y+=n*1.65
+ return y
+def pg(label,c=paper):
+ global p
+ p=d.new_page(width=595,height=842);rect(0,0,595,842,c)
+ if not label:return
+ text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.0',10,grey,0,1)
+ for y in [50,792]:stroke((47,y),(548,y),line,.65)
+ text(47,815,'返回目录',10,red);text(548,815,'%03d'%len(d),11,ink,0,1)
+ jump(44,799,110,822,'contents')
+def jump(x,y,r,b,key):links.append((len(d)-1,(x,y,r,b),key))
+def heading(t,r):
+ text(47,85,r,11,red);text(46,126,t,25,ink,1,m=498)
+def table(rows,x=54,y=211,w=487,h=214,head=True,n=13,first=False):
+ for i,row in enumerate(rows):
+  cw=w/len(row);rh=h/len(rows)
+  for j,val in enumerate(row):
+   color=ink if head and not i else rose if first and not j else paper if i%2 else light
+   rect(x+j*cw,y+i*rh,cw-1,rh-1,color)
+   mid(x+(j+.5)*cw,y+(i+.5)*rh+n*.33,val,n,paper if color==ink else red if first and not j else ink,cw-9)
+def matrix(arr,x=61,y=211,w=473,h=216,hot=()):
+ for i,r in enumerate(arr):
+  a=x+i%3*w/3;b=y+i//3*h/3
+  rect(a,b,w/3-3,h/3-3,rose if i in hot else paper)
+  row=r.split('/')
+  for j,l in enumerate(row):mid(a+w/6,b+h/6+3+(j-(len(row)-1)/2)*18,l,13 if not j else 11,red if i in hot and not j else ink,w/3-9)
+def trig(x,y,bits,w=62,step=13,hot=0):
+ for j,s in enumerate(bits):
+  c=red if j+1==hot else ink
+  if s=='1':rect(x-w/2,y-j*step,w,step*.44,c)
+  else:
+   for u in [0,.57]:rect(x-w/2+u*w,y-j*step,w*.43,step*.44,c)
+def polar(i,n,r,x=297,y=317):
+ a=math.tau*i/n;return x+math.sin(a)*r,y-math.cos(a)*r
+def figure(key):
+ rect(46,201,503,237,light)
+ if key=='gua':
+  for i,t in enumerate('乾兑离震巽坎艮坤'):
+   x=112+i%4*124;y=256+i//4*111
+   trig(x,y,format(7-i,'03b'),68,15);mid(x,y+32,str(i+1)+'  '+t+'  /  '+'天泽火雷风水山地'[i]+' · '+'金金火木木水土土'[i],12)
+ elif key=='cycle':
+  pts=[polar(i,5,94,222,327) for i in range(5)]
+  for inc,c in [(2,red),(1,ink)]:
+   for i,(x,y) in enumerate(pts):
+    u,v=pts[(i+inc)%5];r=22/math.hypot(u-x,v-y)
+    arrow((x+(u-x)*r,y+(v-y)*r),(u-(u-x)*r,v-(v-y)*r),c,1.35)
+  for i,(x,y) in enumerate(pts):circle(x,y,18,None,ink);mid(x,y+6,'木火土金水'[i],16,paper)
+  for j,(s,t) in enumerate([('相生','顺走一格'),('相克','跨过一格')]):
+   y=279+j*69;arrow((366,y),(415,y),[ink,red][j]);text(430,y+5,s,15,[ink,red][j]);text(366,y+26,t,12,grey)
+ elif key=='hex17':
+  for x,b,name in [(181,'001111','上乾下艮'),(409,'011111','上乾下巽')]:
+   trig(x,379,b,112,29,2);mid(x,420,name)
+  arrow((266,357),(323,357));mid(294,340,'第二爻',12,red)
+ elif key=='mutual':
+  trig(168,394,'001100',92,32,5)
+  for j in range(6):mid(94,405-32*j,cn[j+1],12)
+  for x,j,s in [(241,2,'下互'),(278,3,'上互')]:
+   y=401-32*(j-1);p.draw_polyline([(x-9,y-75),(x,y-75),(x,y+10),(x-9,y+10)],color=red,width=2)
+   u=342 if j==2 else 272;arrow((x,y-32),(348,u),red)
+   trig(400,u+12,'011' if j==2 else '110');text(451,u+5,s+' · '+('巽' if j==2 else '兑'),13)
+ elif key=='topics':
+  table([r.split() for r in ['关系 财运 婚姻 家宅','体克用 小有所得 进展较迟 多吉','用克体 求财受阻 难成 多凶','体生用 耗费 付出较多 易有耗费','用生体 有进益 易成 大吉','比和 相和 和顺 本讲未列']],first=True)
+ elif key=='months':
+  matrix(['巽  辰巳/三、四月','离  午/五月','坤  未申/六、七月','震  卯/二月','上南下北/农历','兑  酉/八月','艮  丑寅/十二、正月','坎  子/十一月','乾  戌亥/九、十月'],hot=[0,7])
+ elif key=='site':
+  rect(252,281,92,65,ink);mid(298,317,'住宅',16,paper);arrow((298,346),(298,380))
+  for j in [0,6,12]:
+   p.draw_bezier((161+j,226),(101+j,282),(197+j,338),(123+j,409),color=grey,width=1.7)
+  for x in [431,450]:stroke((x,228),(x,410),ink,2)
+  p.draw_polyline([(211,260),(242,234),(264,249),(307,216),(336,240),(355,229),(389,260)],color=ink,width=2)
+  mid(298,267,'后 · 丘陵');mid(298,408,'前 · 开阔地');mid(192,320,'左 · 流水');mid(386,320,'右 · 长道')
+ elif key=='road':
+  for i,t in enumerate(['分叉','丁字交会','弯道']):
+   x=132+165*i;rect(x-24,239,48,36,ink);mid(x,262,'宅',13,paper);mid(x,411,t)
+   if i==0:p.draw_polyline([(x-60,270),(x,343),(x+60,270)],color=grey,width=7);stroke((x,343),(x,382),grey,7)
+   if i==1:stroke((x-65,312),(x+65,312),grey,7);stroke((x,312),(x,382),grey,7);arrow((x,307),(x,277))
+   if i==2:p.draw_bezier((x-64,271),(x-22,371),(x+38,371),(x+64,271),color=grey,width=7)
+ elif key in ['compass','branch']:
+  ring='午丁未坤申庚酉辛戌乾亥壬子癸丑艮寅甲卯乙辰巽巳丙' if key=='compass' else '子丑寅卯辰巳午未申酉戌亥'
+  n=len(ring);circle(297,317,84,grey)
+  for i,t in enumerate(ring):
+   x,y=polar(i,n,102);mid(x,y+5,t,13,red if i%(n//2)==0 else ink)
+   if n==24:stroke(polar(i+.5,n,77),polar(i+.5,n,91),grey)
+   elif i<6:stroke(polar(i,n,83),polar(i+6,n,83),line)
+  if n==24:
+   arrow((297,399),(297,237));mid(254,322,'东');mid(339,322,'西')
+   text(83,312,'子山',19);text(83,339,'午向',19,red);text(435,312,'一格 15°');text(435,339,'对面 12 格')
+  else:
+   p.draw_polyline([polar(i,12,84) for i in (0,4,8,0)],color=red,width=2);mid(126,321,'六冲 · 直径');mid(461,321,'三合 · 三角',13,red)
+ elif key=='floor':
+  matrix(['东南/凶','南 · 门/吉','西南/书房 · 平','东/凶','中央/客厅 · 平','西/卫生间 · 吉','东北/卧室 · 吉','北/厨房 · 平','西北/凶'],hot=[1,5,6])
+ elif key=='rooms':
+  for i,t in enumerate(['卧室','厨房','卫生间']):
+   x=67+161*i;p.draw_rect((x,231,x+138,377),color=ink,width=2);mid(x+69,407,t)
+   rect(x+8,374,42,6,light)
+   stroke((x+8,377),(x+8,335));p.draw_bezier((x+8,335),(x+30,335),(x+50,355),(x+50,377),color=grey)
+   if not i:rect(x+60,240,65,96,paper);rect(x+64,245,56,15,line);mid(x+92,302,'床')
+   if i==1:
+    for j,l in enumerate(['水','灶']):circle(x+36+68*j,267,20,grey,paper);mid(x+36+68*j,272,l)
+   if i==2:rect(x+58,239,59,5,ink);mid(x+87,265,'镜面');arrow((x+87,275),(x+87,313));p.draw_oval((x+70,320,x+104,359),color=grey,fill=paper)
+ elif key=='ruler':
+  for j,t in enumerate('财病离义官劫害本'):
+   x=66+58*j;rect(x,242,56,41,red if not j else ink);mid(x+28,268,t,15,paper);mid(x,231,'%g'%(j*5.76),10)
+  mid(530,231,'46.08',10)
+  for j,t in enumerate(['财德','宝库','六合','迎福']):
+   x=66+j*116;rect(x,343,114,39,rose if j==3 else paper);mid(x+57,369,t);mid(x,405,'%g'%(j*1.44),11)
+  mid(530,405,'5.76',11);arrow((420,313),(420,386));text(430,331,'4.40',12,red)
+  for x,u in [(66,66),(124,530)]:stroke((x,285),(u,341),grey,.6)
+ elif key=='hand':
+  pts=[(162,370),(162,264),(296,239),(430,264),(430,370),(296,370)]
+  for x,y in pts[1:4]:p.draw_rect((x-42,y-18,x+42,392),color=line,fill=paper)
+  for i,(x,y) in enumerate(pts):
+   u,v=pts[(i+1)%6];arrow((x,y),(u+(x-u)*.36,v+(y-v)*.36))
+  for i,(x,y) in enumerate(pts):rect(x-40,y-16,80,32,ink);mid(x,y+5,str(i+1)+'  '+six[i],13,paper)
+  mid(296,422,'食指                         中指                         无名指',11)
+ elif key=='count':
+  for i,r in enumerate(['大安 留连 速喜 赤口 小吉','小吉 空亡 大安','大安 留连 速喜']):
+   y=238+i*63;text(59,y+14,['五月','初三','寅时'][i],14)
+   for j,a in enumerate(r.split()):
+    x=130+80*j;rect(x,y-8,65,37,red if j==len(r.split())-1 else paper);mid(x+32,y+16,a,14,paper if j==len(r.split())-1 else ink)
+    if j:arrow((x-14,y+10),(x-2,y+10),grey)
+  mid(298,421,'辅助  小吉             客体  大安             主体  速喜',12)
+ elif key=='liuModes':table([r.split() for r in ['盘式 月 日 时 再起','吉凶 赤口 速喜 赤口 —','寻物 小吉 大安 速喜 —','命盘 留连 速喜 小吉 大安','隔位 大安 赤口 空亡 —']],first=True)
+ elif key=='pillars':
+  for i,t in enumerate(['年己丑','月壬申','日丁亥','时甲辰']):
+   x=133+110*i;rect(x-51,219,102,199,paper if i!=2 else ink);mid(x,252,t[0]+'柱',14,grey if i!=2 else paper)
+   for j,u in enumerate(t[1:]):mid(x,318+j*65,u,35,ink if i!=2 else paper)
+ elif key=='hours':
+  table([['时支','时段','时支','时段']]+[[zhi[i],f'{(2*i-1)%24:02} 至 {i*2+1:02}',zhi[i+6],f'{i*2+11:02} 至 {(i*2+13)%24:02}'] for i in range(6)])
+ elif key=='ten':table([r.split() for r in ['关系 同阴阳 异阴阳 丁火举例','同我 比肩 劫财 丁／丙','我生 食神 伤官 己／戊','我克 偏财 正财 辛／庚','克我 七杀 正官 癸／壬','生我 偏印 正印 乙／甲']],first=True)
+ elif key=='hidden':
+  h='癸 己癸辛 甲丙戊 乙 戊乙癸 丙戊庚 丁己 己丁乙 庚壬戊 辛 戊辛丁 壬甲'.split()
+  table([['地支','藏干','地支','藏干']]+[[zhi[i],h[i],zhi[i+6],h[i+6]] for i in range(6)])
+ elif key=='luo':matrix(['四  巽/东南 · 木','九  离/南 · 火','二  坤/西南 · 土','三  震/东 · 木','五  中/中央 · 土','七  兑/西 · 金','八  艮/东北 · 土','一  坎/北 · 水','六  乾/西北 · 金'],hot=[4])
+ elif key=='xun':table([['旬首','遁干','旬空']]+[['甲'+a,b,c] for a,b,c in zip('子戌申午辰寅','戊己庚辛壬癸','戌亥 申酉 午未 辰巳 寅卯 子丑'.split())])
+ elif key in ['earth','five']:
+  seq='戊己庚辛壬癸丁丙乙'
+  matrix([str(n)+' 宫 /'+seq[((2 if key=='earth' else 5)-n)%9] for n in [4,9,2,3,5,7,8,1,6]],hot=[2,5,8] if key=='earth' else [4,2,5])
+  if key=='five':arrow((327,301),(418,261));arrow((455,270),(455,298))
+ elif key=='full':matrix(['四 六合/天英  景门/天庚  地丙','九 太阴/天芮禽  死门/天戊丁  地庚','二 腾蛇 · 马/天柱  惊门/天壬  地戊','三 白虎/天辅  杜门/天丙  地乙','五 中/寄坤/地丁','七 值符/天心  开门/天癸  地壬','八 玄武 · 空/天冲  伤门/天乙  地辛','一 九地 · 空/天任  生门/天辛  地己','六 九天/天蓬  休门/天己  地癸'],hot=[1,5])
+ elif key=='transfer':
+  for j,r in enumerate(['巽离坤震中兑艮坎乾','兑乾巽离中坎震坤艮']):
+   x=60+j*250;mid(x+113,234,['后天方位','先天方位'][j],14);matrix(list(r),x,250,227,172,[0,2])
+ elif key.startswith('face'):
+  p.draw_oval((215,213,380,426),color=grey,fill=paper,width=1.4)
+  for x in [260,335]:
+   p.draw_bezier((x-24,296),(x-14,290),(x+8,289),(x+24,296),color=ink,width=3);p.draw_oval((x-19,305,x+19,317),color=ink);circle(x,311,4,ink,ink)
+  p.draw_polyline([(298,316),(290,348),(304,348)],color=grey);stroke((279,377),(316,377))
+  tags=[('官禄宫',298,253,0,232),('迁移宫',360,266,1,245),('福德宫',253,265,0,270),('命宫',298,296,1,278),('兄弟宫',248,293,0,307)] if key=='face1' else [('疾厄宫',298,312,0,249),('夫妻宫',360,309,1,275),('子女宫',255,327,0,340),('财帛宫',299,342,1,348),('交友宫',344,375,1,396)]
+  for label,x,y,right,h in tags:
+   a=421 if right else 173;circle(x,y,4,red,red);stroke((x,y),(a,h),red);mid(a+(40 if right else -40),h+4,label,13,red)
+ else:raise ValueError(key)
+
+
+six='大安 留连 速喜 赤口 小吉 空亡'.split()
+zhi='子丑寅卯辰巳午未申酉戌亥'
+def sections(rows,y,bottom=769):
+ for n in [13.5,13,12.5,12,11.5,11]:
+  step=n*1.65;used=sum(25+len(lines(t,n))*step for h,t in rows)
+  if used<=bottom-y:break
+ assert used<bottom-y+5,(len(d),used,y,rows[0])
+ gap=min(30,(bottom-y-used)/max(len(rows)-1,1))
+ for i,(h,t) in enumerate(rows):
+  text(49,y,h,14.5,red,m=490);y=para(t,y+25,n)+gap
+def cover(v):
+ pg(None,ink)
+ for i in range(6):
+  pts=[(0,842)]+[(x,543+i*42+32*math.sin(x/83+i)+11*math.sin(x/23+i)+5*math.sin(x/9)+2*math.cos(x/2)) for x in range(596)]+[(595,842)]
+  p.draw_polyline(pts,color=None,fill=C(['313b3c','364141','424949','515959','5a6261','707774'][i]))
+ stroke((49,73),(546,73),grey)
+ text(49,57,'白 静 羽   /   传 统 文 化 课 程',11,light);text(546,57,'图 解 本     3.0',11,light,0,1)
+ for r in [53,69,105,130,138]:circle(297,258,r,grey)
+ for i in range(96):stroke(polar(i,96,121 if i%4 else 114,297,258),polar(i,96,129,297,258),light,.55)
+ for i,b in enumerate(['101','000','110','111','010','001','100','011']):
+  for j,val in enumerate(b):
+   x,y=polar(i,8,78+8*j,297,258);a=math.tau*i/8
+   for l,r in ([(-17,17)] if val=='1' else [(-17,-3),(3,17)]):
+    stroke((x+l*math.cos(a),y+l*math.sin(a)),(x+r*math.cos(a),y+r*math.sin(a)),paper,4)
+ circle(297,258,42,light,light)
+ p.draw_sector((297,258),(297,216),180,color=None,fill=ink)
+ for y,c,cc in [(237,ink,paper),(279,light,ink)]:circle(297,y,21,None,c);circle(297,y,5,None,cc)
+ text(297,483,'观 象 笔 记',58,paper,1,.5);mid(297,539,'六 卷 合 订    /    从 基 础 到 课 例' if not v else '卷'+cn[v]+'     /     '+vol[v],19,light)
+ rect(279,603,36,58,red);mid(297,627,'研',16,paper);mid(297,650,'习',16,paper)
+ mid(297,790,'课 程 讲 义      ·      图 形 推 演      ·      逐 步 复 算',11,paper);jump(0,0,595,842,'contents')
+def readpage(v,title,ref,rows):
+ pg(vol[v]);heading(title,ref);sections(rows,177)
+def extra(v):
+ if v==2:
+  ring='壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥'
+  for off in [0,12]:
+   pg(vol[v]);heading('二十四山向速查  /  '+('上' if not off else '下'),['P37–39','P40–42'][off//12])
+   para('先找到左栏的山和向，再横读九个方位。每行的第一个字为山，第二个字为向。例如子午表示子山午向。',159)
+   table([['山向','东南','南','西南','东','中','西','东北','北','西北']]+[[ring[i]+ring[(i+12)%24]]+rooms[i] for i in range(off,off+12)],48,223,501,448,True,12,True)
+   para('表格按上南下北的九宫逐行展开。若手上图纸是上北下南，可先将图旋转半周，再对照方位字复核。',717)
+  pg(vol[v]);heading('三十二小格，按余量查名称','P50–51')
+  marks='财德 宝库 六合 迎福 退财 公事 牢执 孤寡 长库 劫财 官鬼 失脱 添丁 益利 贵子 大吉 顺科 横财 进益 富贵 死别 退口 离乡 财失 灾至 死绝 病临 口舌 财至 登科 进宝 兴旺'.split()
+  table([['大区','起点 / 厘米','第一格','第二格','第三格','第四格']]+[[t,'%.2f'%(i*5.76)]+marks[4*i:4*i+4] for i,t in enumerate('财病离义官劫害本')],48,163,499,310,True,12,True)
+  sections([('由区名反算尺寸','以本区的进宝为例，起点为 40.32。第三格须再加两格，即 43.20 起，到 44.64 前。再加整轮 46.08，得到 89.28 起到 90.72 前。'),('原课中的家具示例','入户门和客厅提到迎福、横财、财至、大吉。主卧门窗与床头柜提到财至、进宝、兴旺、六合。儿童房学习桌一例还提到登科、贵子和益利。这里只解释传统尺面用语。')],520)
+ if v==3:
+  pg(vol[v]);heading('寻物盘怎么查日加时','P60–61')
+  para('左边固定日的落点，上面固定时的落点。两者相交的格子是口诀的简记。口诀本身不能确认物品的真实位置。',162)
+  table([['日／时']+six]+[[a]+lost[i] for i,a in enumerate(six)],46,231,504,286,True,11,True)
+  sections([('先查大安加速喜','从左栏大安横向走到上方速喜这一列，读到当日可见。这里的日、时是前面数出来的六神名称，并非日号与钟点。'),('交换两项试一次','把行换成速喜，列换成大安，读到仍在家中。两个符号相同而顺序不同，查到的句子也会改变。日时重合时按主体单项读。')],562)
+ if v==4:
+  pg(vol[v]);heading('五虎遁与五鼠遁，起点差在哪里','P84–85 / P139–140')
+  para('两张表的第一列完全相同。要查月柱，就用年干选行；要查时柱，就用日干选行。选行后沿着干支序列向前走。',164)
+  table([['天干分组','按年干起寅月','按日干起子时']]+[list(r) for r in zip('甲己 乙庚 丙辛 丁壬 戊癸'.split(),'丙寅 戊寅 庚寅 壬寅 甲寅'.split(),'甲子 丙子 戊子 庚子 壬子'.split())],47,223,501,216)
+  sections([('年干己，起丙寅','示例给定月支申。自丙寅起，顺排丁卯、戊辰、己巳、庚午、辛未、壬申。走六步停在申，得壬申月。此表解决月干，不能单凭它确定月支的节气分界。'),('日干丁，起庚子','回到左栏，换成丁壬这一组。庚子、辛丑、壬寅、癸卯、甲辰。七点半是辰时，读到甲辰。'),('练习','换成甲日午时。甲日从甲子起，到午时共走六步。甲乙丙丁戊己庚，故为庚午。')],480)
+  pg(vol[v]);heading('六十甲子，按序号找干支','P84–85 / P138')
+  table([['旬首']+[str(i) for i in range(1,11)]]+[['甲'+zhi[o%12]]+['甲乙丙丁戊己庚辛壬癸'[j]+zhi[(o+j)%12] for j in range(10)] for o in range(0,60,10)],46,167,506,260,True,11.5,True)
+  sections([('第 24 位怎样查','先扣去前两行的二十位。在第三行找第四列，得到丁亥。这就是 P85 原例算出序号之后的查表步骤。'),('倒过来找旬首','若时柱是壬戌，先到第九列找壬。沿着这一列找到壬戌，再向左读行首，得到甲寅。壬戌在六十甲子中列第五十九位。'),('计数从一开始','首项甲子记一。第十项是癸酉，第十一项回到甲干，支却已经走到戌。整除六十时用末项癸亥，不另设第零格。')],477)
+def build(ids,whole):
+ global d,links,toc,p
+ d=z.open();links=[];toc=[];targets={'contents':1};contents=[];index=[]
+ cover(0 if whole else ids[0]);pg('目录');toc.append([1,'阅读目录',2])
+ for v in ids:
+  name=vol[v];first=len(d);targets[v]=first;contents.append((v,first));toc.append([1,name,first+1])
+  if v:pg(name)
+  a=len(d)
+  for row in chapters:
+   if int(row[0])!=v:continue
+   _,ref,title,lead,key,*rest=row;pg(name);heading(title,ref)
+   n=13 if len(lines(lead,13))<=2 else 12
+   assert para(lead,157,n)<208,(title,lead)
+   figure(key);sections(list(zip(rest[::2],rest[1::2])),478)
+   toc.append([2,title,len(d)])
+  before=len(d);extra(v)
+  for number in range(before,len(d)):
+   title=next(span['text'] for block in d[number].get_text('dict')['blocks'] for row in block.get('lines',[]) for span in row['spans'] if span['size']>19)
+   toc.append([2,title,number+1])
+  b=len(d)
+  for vi,t,r,rows in examples:
+   if vi==v:readpage(v,t,r,rows);toc.append([2,t,len(d)])
+  if not v:continue
+  c=len(d)
+  keys=[q for q in courses if lo[v]<=int(q)<=hi[v]]
+  for start in range(0,len(keys),7):
+   pg(name);heading('原课索引   /   '+str(1+start//7),'点击题名从头播放，点击右侧时间回看对应片段')
+   for i,q in enumerate(keys[start:start+7]):
+    t,times,note=courses[q];y=169+i*88;text(48,y,'P'+q,10,red);text(95,y,t,12,m=318)
+    uri='https://www.bilibili.com/video/BV1kK4y1Y7n3/?p='+q
+    p.insert_link({'kind':2,'from':z.Rect(45,y-16,410,y+5),'uri':uri})
+    for j,u in enumerate(times):
+     x=427+63*j;text(x,y,'%02d:%02d'%(u//60,u%60),11,red);p.insert_link({'kind':2,'from':z.Rect(x-2,y-14,x+52,y+5),'uri':uri+'&t='+str(u)})
+    size=11.6 if len(lines(note,11.6))<=2 else 10.8
+    para(note,y+22,size)
+    stroke((47,y+64),(548,y+64),line,.5)
+  toc.append([2,'原课索引',c+1]);index.append((first,v,a,b,c))
+ for first,v,a,b,c in index:
+  p=d[first];heading(vol[v],'卷 '+cn[v]+'     /     本卷目录')
+  for j,(title,m) in enumerate([('图解基础与速查',a),('课例与组合推演',b),('原课分集索引',c)]):
+   y=175+j*35;text(49,y,title,14,red);text(537,y,'%03d'%(m+1),13,red,0,1);jump(46,y-18,546,y+4,m)
+  picks=[(t,n) for lvl,t,n in toc if lvl==2 and first+1<n<=c]
+  for j,(t,n) in enumerate(picks):
+   y=294+j*min(41,460/max(len(picks)-1,1));text(48,y,'%02d'%(j+1),10,grey);text(86,y,t,13,m=405);text(538,y,'%03d'%n,11,grey,0,1);stroke((48,y+10),(547,y+10),line,.5);jump(45,y-16,548,y+6,n-1)
+ p=d[1];heading('从哪里开始读','观象笔记     /     阅读目录')
+ para('先读图解，再拿一张白纸复算。朱色标出正在比较的位置。书内页码和视频编号分开使用，P 后面的数字始终对应原视频分集。',164)
+ for j,(v,k) in enumerate(contents):
+  y=247+j*59;text(48,y,'附篇' if v==0 else '卷'+cn[v],12,red);text(114,y,vol[v] if v else '多法合参',18,ink,1);text(265,y,['同题对照与分歧','认爻、定体用、查应期','从门向到平面布局','从掌诀到重位组合','日主、十神与四柱','九宫、排盘与转宫','面部区域图识'][v],12,grey);text(538,y,'%03d'%(k+1),13,red,0,1);stroke((46,y+17),(547,y+17),line,.5);jump(45,y-20,550,y+10,k)
+ if not whole:
+  sections([('第一遍只看图','先读图上的名称，再用手遮住文字，自己说一次位置和顺序。恢复记忆时，不必一次背完对应表。'),('第二遍动笔','在纸上写出每一个中间结果。答案不同时，从第一处变化开始检查。用卷首目录跳到相关课例。'),('第三遍核对出处','本卷末尾收有原课分集和时间链接。点击题名从头看，点击右侧时间跳到原片段。需要网络连接。')],355,627)
+ para('据白静羽课程音频转写及课件识别整理，示意图重新绘制。原片见各卷索引。传统解释仅作文化研习，不作诊疗、投资、房屋安全或人物评价依据。',708,11.8)
+ for i,r,key in links:d[i].insert_link({'kind':1,'from':z.Rect(r),'page':targets[key] if isinstance(key,str) else key,'to':z.Point(0,0)})
+ d.set_toc(toc);d.set_metadata({'title':'观象笔记 · '+('图解合订本' if whole else vol[ids[0]])});d.subset_fonts()
+ f=out/('Guanxiang-Complete.pdf' if whole else 'Guanxiang-Vol%02d.pdf'%ids[0])
+ d.save(f,garbage=4,deflate=True);d.close()
+ d=z.open(f);assert not any(p.get_images() for p in d)
+ print(f,len(d),sum(1 for p in d for l in p.get_links() if l['kind']==2),flush=True)
+ d.close()
+lo=[0,2,28,53,75,125,112];hi=[0,26,51,73,110,177,123]
+build([1,2,3,4,5,6,0],True)
+for v in range(1,7):build([v],False)

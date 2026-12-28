@@ -1,9 +1,14 @@
 const $=id=>document.getElementById(id),gan='甲乙丙丁戊己庚辛壬癸',zhi='子丑寅卯辰巳午未申酉戌亥',wx='木火土金水',num=[4,9,2,3,5,7,8,1,6],cir=[1,8,3,4,9,2,7,6],comp='子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬'
+const glyphs=['<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 10h7m4 0h7M3 15h18M3 20h7m4 0h7"/></svg>', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11L12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M3 20h18M5 4v16M10 4v16M14 4v16M19 4v16"/></svg>', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10C5 0 19 0 19 10v3c0 4-4 9-7 9s-7-5-7-9zM8 10h1m6 0h1M12 11v3h-1M10 17h4"/></svg>']
+function chapter(i){switchPage(false);read(i)}
 let v=0
 const grid=a=>'<div class="grid">'+a.map(x=>'<div>'+x+'</div>').join('')+'</div>',sel=(id,name,a,k=0)=>'<label>'+name+'<select id="'+id+'">'+Array.from(a,(x,j)=>'<option '+(j===k?'selected':'')+'>'+x+'</option>').join('')+'</select></label>',val=id=>$(id).selectedIndex,inp=(id,name,x,max)=>'<label>'+name+'<input type=number min=1 max='+max+' id='+id+' value='+x+'></label>',date=x=>'<label class="wide">公历日期与时间<input type=datetime-local min="1901-01-01T00:00" max="2099-12-31T23:59" id=dt value="'+x+'"></label>',hh=k=>sel('hour','时支',zhi,k)
 function openVol(i){
- v=i;$('nav').innerHTML=V.map(([n],j)=>'<button class="'+(j===i?'on':'')+'" onclick="pick('+j+')">'+n+'</button>').join('')
- $('heading').textContent=['梅花易数 · 排五卦','阳宅风水 · 定山向','小六壬 · 掌上起课','子平八字 · 四柱十神','奇门遁甲 · 九宫排盘','麻衣神相 · 图上识宫'][i]
+ v=i;$('nav').innerHTML=V.map(([n],j)=>'<button data-n="0'+(j+1)+'" class="'+(j===i?'on':'')+'" onclick="pick('+j+')">'+glyphs[j]+n+'</button>').join('')
+ $('heading').textContent=$('crumb').textContent=V[i][0]
+ $('task').textContent=['起卦设置','坐向与尺寸','起课设置','出生信息','起局设置','部位查阅'][i]
+ $('desc').textContent=['排五卦，辨体用，循卦气看应期。','从入户朝向读九宫，按实测尺寸查尺格。','月上起日，日上起时，循掌诀查六神。','从四柱入手，合看藏干、十神与流年。','布九宫，定值符值使，逐宫读五盘。','对照原课圈线，辨认相邻宫位。'][i]
+ $('picks').innerHTML=[[7,10,22],[37,43,50],[58,61,68],[90,98,101],[152,164,165],[114,119,123]][i].map(n=>'<button onclick="chapter('+n+')"><span>P'+n+'</span><i>↗</i><b>'+N[n][0]+'</b></button>').join('')
  $('fields').innerHTML=[sel('mode','起法',['农历时间','公历换算','报两个数'])+sel('year','年支',zhi,10)+inp('m','农历月',10,12)+inp('day','农历日',10,30)+hh(4)+date('2019-06-18T18:50')+inp('a','卦数一',1,8)+inp('b','卦数二',7,8),sel('face','面向（门外）',comp,12)+inp('len','量尺长度 / 厘米',46.08,99999),sel('mode','输入',['农历','公历换算'])+inp('m','农历月',5,12)+inp('day','农历日',3,30)+hh(2)+date('2019-09-12T16:30')+sel('kind','盘式',['寻物','吉凶','婚姻','房宅','命盘','神煞（隔位）'])+inp('age','课例年龄',11,120),date('2009-08-10T07:30'),date('2017-09-28T20:43')+sel('dun','阴阳遁',['按节气','阳遁','阴遁']),sel('part','选择图上位置',['两眉之间','额角','额头中央','鼻部','前额两侧','眼睛外侧','下颊','眼下','鼻根','双眉'])][i]
  if(i===3)$('fields').insertAdjacentHTML('afterbegin',sel('topic','所问事项',['四柱总览','财星','婚姻 · 男命课例','婚姻 · 女命课例','流年对照','事业 · 行业与年份','十神 · 分柱合参'])+inp('annual','对照年份',2020,2099))
  if(i===0||i===4)$('fields').insertAdjacentHTML('afterbegin',sel('topic','所问事项',i===0?['人事','财运','婚姻','求名','屋舍','家宅','坟墓','天气','房宅全过程']:['全盘','婚姻','财运','住宅']))
@@ -109,6 +114,18 @@ function calc(){
  }else if(v===4)s+=qimen(l,p,y+m+d+h)
  else{let i=114+val('part'),j=[116,118,114,122,115,121,119,119,117,114][i-114];explain(N[i][0],$('part').value+' · P'+i,N[i][1]+'<p>相邻区域对照 · P'+j+' '+N[j][0]+'</p>'+N[j][1],i);summary+=pic(i,1)+'<details><summary>对照 P'+j+' 原课标记</summary>'+pic(j,1)+'</details>';s='<h3>'+N[i][0]+' · P'+i+'</h3>'+pic(i,1)+pic(j,1)}
  res.innerHTML=quick?summary+(v===5?'':'<section class="full"><h3>完整结果</h3>'+s.replace('onclick="read(', 'onclick="switchPage(false);read(')+'</section>'):s+'<section class="full"><h3>组合解读与复核</h3>'+lessonBody+'</section><p><button onclick="read('+focusLesson+')">对照本题原课 · P'+focusLesson+'</button></p>'
+ const chart=res.querySelector('.grid')
+ if(v===0&&chart){
+ chart.className='glyphs'
+ for(const cell of chart.children){
+ const [title,...lines]=cell.innerHTML.split('<br>')
+ const [role,name]=title.split(' · ')
+ cell.innerHTML='<span>'+role+'</span><b>'+name+'</b>'+lines.map(l=>'<i role="img" aria-label="'+(l==='━━━━'?'阳爻':'阴爻')+'" class="'+(l==='━━━━'?'':'cut')+'"></i>').join('')
+ }
+ }
+ if(v===3&&p)res.insertAdjacentHTML('afterbegin','<div class="pillars">'+p.map((x,i)=>'<div><span>'+'年月日时'[i]+'柱</span><b>'+x[0]+'</b><b>'+x[1]+'</b></div>').join('')+'</div>')
+ if(quick&&chart)res.querySelector('.interp')?.before(chart)
+
  }catch(e){res.textContent='未能计算。'+e.message}
 }
 function qimen(l,p,total){
@@ -302,6 +319,7 @@ function remember(){
 }
 function clockValue(){let x=new Date();return new Date(+x-x.getTimezoneOffset()*6e4).toISOString().slice(0,16)}
 function pick(i,example=false){
+ window.scrollTo(0,0)
  remember();openVol(i)
  if(!example){
  if(saved[i]){for(let [key,x] of Object.entries(saved[i]))$(key).value=x}
@@ -321,7 +339,7 @@ function paint(){
  document.body.className=quick?'quick':'learn'
  $('simple').setAttribute('aria-pressed',String(quick));$('teach').setAttribute('aria-pressed',String(!quick))
  $('run').textContent=quick?(v===5?'一键查图':'一键出结果'):(v===5?'查看原图':'展开演算')
- $('modeTitle').textContent=quick?'速查  /  0'+(v+1):'研习  /  0'+(v+1)
+ $('modeTitle').textContent='卷'+'一二三四五六'[v]+'   /   '+(quick?'速查':'研习')
  $('guide').querySelector('details').open=!quick
 }
 function switchPage(q,go=false){
