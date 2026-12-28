@@ -15,3 +15,14 @@ python build.py
 - index.json 以课程编号为键，每条记录包括题名、两个回看时间（秒）和摘要。来源为白静羽课程 BV1kK4y1Y7n3。时间点供复习定位，转写及课件识别未逐句人工校对。
 
 - handbook.txt 保存分卷表格、分步算法与自测。guides.txt 保存分卷复习和辨析。3.2 版合订本 153 页，合参两页只收在合订本中。
+
+## 3.3 离线课例
+
+在 book 目录运行以下命令。生成全书和分卷后，依次写入小图与整页预览，再按 app/BUILD.md 打包。整页预览来自本书绘制的 PDF，未嵌入原视频帧。编辑正文时检查 plates.json 中同名章节的配图顺序。
+
+```powershell
+python -m pip install Pillow PyMuPDF
+python build.py dist
+python export_steps.py
+python embed_pages.py dist/Guanxiang-Complete.pdf
+```

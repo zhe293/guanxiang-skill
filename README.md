@@ -1,14 +1,14 @@
 <div align="center">
 
-# 观象笔记 3.2
+# 观象笔记 3.3
 
 **六卷图解教材 · 双模式离线应用 · 多模态 AI 技能**
 
-[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v3.2.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
+[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v3.3.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
 
 </div>
 
-[![3.2 桌面研习台，左侧切换六卷，右侧按问题选用起法](docs/desktop.jpg)](docs/desktop.jpg)
+[![3.3 桌面研习台，左侧切换六卷，右侧按问题选用起法](docs/desktop.jpg)](docs/desktop.jpg)
 
 从零开始可以先看合订本第 4 页。认清三根爻线后，再读第 9 页的两组互卦。想跟着程序复算，选择梅花易数，切到教学模式，再点「载入原例」。
 
@@ -18,15 +18,25 @@
 | [![梅花易数财运例](docs/app0.jpg)](docs/app0.jpg) | [![奇门起盘教学](docs/learn.jpg)](docs/learn.jpg) |
 | 选所问事项，一次查看结论、依据和完整盘面 | 保留输入，逐步核对原例、板书与时间点 |
 
-## 3.2 · 跟着课例复算
+## 3.3 · 从余数找到动爻
+
+打开「梅花易数」的图解课例，选择「报数一和七」。先把 1 和 7 相加，8 除以 6 余 2。从底部往上数，第二爻在下卦。把这一爻由阴改阳，艮就变成了巽。
+
+| 第 8 页 · 定位动爻 | 手机端 · 图解课例 |
+|:---:|:---:|
+| [![报数、取余和变爻](docs/page8.jpg)](docs/page8.jpg) | [![手机端的选课和翻步入口](docs/phone.jpg)](docs/phone.jpg) |
+
+六卷共 **114 个互动课例，407 个步骤**。点「上一步」和「下一步」逐项复算，点「看整页」放大教材原页。图解随应用离线提供。
+
+## 跟着课例复算
 
 | 小六壬 · 按题读主体 | 奇门 · 天干与地支如何起长生 |
 |:---:|:---:|
-| [![小六壬单看主体](docs/quick57.jpg)](docs/quick57.jpg) | [![天干火土同局，地支水土同局](docs/page123.jpg)](docs/page123.jpg) |
+| [![小六壬单看主体](docs/quick57.jpg)](docs/quick57.jpg) | [![天干火土同局，地支水土同局](docs/page119.jpg)](docs/page119.jpg) |
 
-- **分清主体与日加时**　选小六壬的吉凶盘，先分读财、感情、事业与行人，再看日加时。寻物另查 P61。教材第 59 页有换题练习。
-- **检验跨柱误判**　八字选「十神 · 分柱合参」，分别输入 1993-03-07、1994-06-01 上午 10 点。两例同为年干七杀，只有后一例的年支同时藏印与食伤且四支见刃。参见[程序结果](docs/case107.jpg)与第 89 页。
-- **核对暗干**　从[第 125 页](docs/page125.jpg)对照阴二局和阴六局。先试放时干，重复时改从中五起，再检查九字是否各出现一次。
+- **分清主体与日加时**　选小六壬的吉凶盘，先分读财、感情、事业与行人，再看日加时。寻物另查 P61。教材第 57 页有换题练习。
+- **检验跨柱误判**　八字选「十神 · 分柱合参」，分别输入 1993-03-07、1994-06-01 上午 10 点。两例同为年干七杀，只有后一例的年支同时藏印与食伤且四支见刃。参见[程序结果](docs/case107.jpg)与第 87 页。
+- **核对暗干**　从[第 121 页](docs/page121.jpg)对照阴二局和阴六局。先试放时干，重复时改从中五起，再检查九字是否各出现一次。
 
 [查看 Skill 复算说明](guanxiang/references/review32.md) · [查看 3.2 版本变更与核对范围](docs/review32.md)
 
@@ -36,10 +46,10 @@
 
 | 平台 | 下载 | 打开方式 |
 | --- | --- | --- |
-| 单文件网页 | [离线 HTML](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang.html) | 下载后用浏览器打开，已内嵌运行资源 |
-| Windows | [EXE 3.2](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Windows-3.2.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
-| Android | [APK 3.2](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Android-3.2.apk) | Android 8.0 起，需要较新的系统 WebView |
-| Linux | [tar.gz 3.2](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Linux-3.2.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
+| 单文件网页 | [离线 HTML](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang.html) | 下载后用浏览器打开，已内嵌运行资源 |
+| Windows | [EXE 3.3](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Windows-3.3.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
+| Android | [APK 3.3](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Android-3.3.apk) | Android 8.0 起，需要较新的系统 WebView |
+| Linux | [tar.gz 3.3](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Linux-3.3.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
 
 [从源码构建](app/BUILD.md) · [版本记录与校验值](https://github.com/zhe293/guanxiang-skill/releases)
 
@@ -62,7 +72,7 @@
 
 [下载合参版 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/guanxiang-skill-3.2.zip) · [参数和示例](guanxiang/SKILL.md#多法合参)
 
-试问「$guanxiang 以公历 2017 年 9 月 28 日 20:43 起问婚姻，三法互证，列出分歧」。支持办事、财运、婚姻和住宅。梅花、小六壬和奇门分别列依据，八字与实测朝向作背景。标签是对照约定，不能证明预测准确性。应用可分别复算，自动合参由 Skill 提供。PDF 第 97–153 页有同题对读示例。
+试问「$guanxiang 以公历 2017 年 9 月 28 日 20:43 起问婚姻，三法互证，列出分歧」。支持办事、财运、婚姻和住宅。梅花、小六壬和奇门分别列依据，八字与实测朝向作背景。标签是对照约定，不能证明预测准确性。应用可分别复算，自动合参由 Skill 提供。PDF 第 146–147 页有同题对读示例。
 
 ### 进阶组合
 
@@ -88,23 +98,23 @@
 |:---:|:---:|:---:|
 | [![奇门](docs/app4.jpg)](docs/app4.jpg) | [![四柱](docs/app3.jpg)](docs/app3.jpg) | [![寻物](docs/app2.jpg)](docs/app2.jpg) |
 
-## 图解研习本 · 153 页
+## 图解研习本 · 147 页
 
-[下载合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Complete.pdf)　｜　[查看书稿与绘图源码](book/)
+[下载合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Complete.pdf)　｜　[查看书稿与绘图源码](book/)
 
 正文由音频转写、课件文字识别和课例复算整理。新版 PDF 去掉了全部 342 张视频截图，改用可缩放的矢量图、表格和分步说明。每卷末尾保留分集摘要，点标题从头看，点时间回看片段。应用教学模式仍保留原课图像供对照。
 
-| 封面 | 从六爻取互卦 · 第 9 页 | 二十四山 · 第 29 页 |
+| 封面 | 从六爻取互卦 · 第 9 页 | 二十四山 · 第 28 页 |
 |:---:|:---:|:---:|
-| [![合订本](docs/page1.jpg)](docs/page1.jpg) | [![两组互卦](docs/page5.jpg)](docs/page5.jpg) | [![二十四山](docs/page19.jpg)](docs/page19.jpg) |
+| [![合订本](docs/page1.jpg)](docs/page1.jpg) | [![两组互卦](docs/page9.jpg)](docs/page9.jpg) | [![二十四山](docs/page28.jpg)](docs/page28.jpg) |
 
-| 掌上六位 · 第 49 页 | 十神关系 · 第 76 页 | 九宫全盘 · 第 110 页 |
+| 掌上六位 · 第 47 页 | 十神关系 · 第 74 页 | 九宫全盘 · 第 106 页 |
 |:---:|:---:|:---:|
-| [![六位图](docs/page66.jpg)](docs/page66.jpg) | [![十神对照](docs/page49.jpg)](docs/page49.jpg) | [![阴遁二局](docs/page135.jpg)](docs/page135.jpg) |
+| [![六位图](docs/page47.jpg)](docs/page47.jpg) | [![十神对照](docs/page74.jpg)](docs/page74.jpg) | [![阴遁二局](docs/page106.jpg)](docs/page106.jpg) |
 
 ### 下载分册
 
-[梅花易数](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Vol01.pdf)　·　[阳宅风水](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Vol02.pdf)　·　[道传小六壬](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Vol03.pdf)　·　[子平八字](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Vol04.pdf)　·　[奇门遁甲](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Vol05.pdf)　·　[麻衣神相](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/Guanxiang-Vol06.pdf)
+[梅花易数](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Vol01.pdf)　·　[阳宅风水](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Vol02.pdf)　·　[道传小六壬](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Vol03.pdf)　·　[子平八字](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Vol04.pdf)　·　[奇门遁甲](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Vol05.pdf)　·　[麻衣神相](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.0/Guanxiang-Vol06.pdf)
 
 ## 安装技能
 

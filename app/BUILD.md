@@ -16,7 +16,7 @@
 
 ### Windows
 
-安装 Python 3、MinGW-w64 的 gcc 和 windres。在 PowerShell 7.4 或更新版运行 `./windows.ps1`。EXE 将页面写入当前用户的 LocalAppData/GuanxiangStudy/study-v32.html 后交给 Edge 或默认浏览器。可传 --extract 仅展开资源。
+安装 Python 3、MinGW-w64 的 gcc 和 windres。在 PowerShell 7.4 或更新版运行 `./windows.ps1`。EXE 将页面写入当前用户的 LocalAppData/GuanxiangStudy/study-v33.html 后交给 Edge 或默认浏览器。可传 --extract 仅展开资源。
 
 ### Android
 

@@ -379,7 +379,44 @@ function pick(i,example=false){
  else if(quick&&!example)$('result').innerHTML=''
  else calc()
 }
+let atlasBooks, atlasImages, atlasVolume=-1, atlasPos=0
+function showAtlas(delta=0){
+ if(!$('atlasData'))return
+ if(!atlasBooks)[atlasBooks,atlasImages]=JSON.parse($('atlasData').textContent)
+ const menu=$('atlasMenu'),book=atlasBooks[v]
+ if(!book?.length)return
+ if(atlasVolume!==v){
+  atlasVolume=v
+  menu.replaceChildren(...book.map(([title],i)=>new Option(title,i)))
+  menu.selectedIndex=Math.max(0,book.findIndex(([t])=>t.includes(['报数一和七','把九区','掌上只有','八个字','九宫','眉'][v])))
+  atlasPos=0
+ }
+ const steps=book[menu.selectedIndex][1]
+ atlasPos=delta===null?0:Math.min(steps.length-1,Math.max(0,atlasPos+delta))
+ const [title,body,id]=steps[atlasPos]
+ $('atlasPic').src='data:image/png;base64,'+atlasImages[id]
+ $('atlasPic').alt=title+'示意图'
+ $('atlasHead').textContent=title
+ $('atlasBody').textContent=body
+ $('atlasCount').textContent=(atlasPos+1)+' / '+steps.length
+ $('atlasProgress').max=steps.length
+ $('atlasProgress').value=atlasPos+1
+ $('atlasPrev').disabled=atlasPos===0
+ $('atlasNext').disabled=atlasPos===steps.length-1
+}
+let atlasPages
+function fullPlate(){
+ if(!atlasPages)atlasPages=JSON.parse($('atlasPages').textContent)
+ const title=atlasBooks[v][$('atlasMenu').selectedIndex][0]
+ $('fullPic').src='data:image/webp;base64,'+atlasPages[title]
+ $('fullPic').alt=title
+ $('sheet').classList.remove('zoomed')
+ $('sheet').showModal()
+ $('sheet').scrollTop=0
+}
+
 function paint(){
+ showAtlas()
  document.body.className=quick?'quick':'learn'
  $('simple').setAttribute('aria-pressed',String(quick));$('teach').setAttribute('aria-pressed',String(!quick))
  $('run').textContent=quick?(v===5?'一键查图':'一键出结果'):(v===5?'查看原图':'展开演算')
