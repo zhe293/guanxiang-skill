@@ -1,14 +1,14 @@
 <div align="center">
 
-# 观象笔记 3.3.1
+# 观象笔记 3.3.3
 
-**黑白图解教材 · 双模式离线应用 · 多模态 AI 技能**
+**水墨朱砂图解教材 · 双模式离线应用 · 多模态 AI 技能**
 
-[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v3.3.1)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
+[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v3.3.3)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
 
 </div>
 
-[![3.3.1 桌面研习台，左侧切换六卷，右侧按问题选用起法](docs/desktop.jpg)](docs/desktop.jpg)
+[![3.3.3 桌面研习台，左侧切换六卷，右侧按问题选用起法](docs/desktop.jpg)](docs/desktop.jpg)
 
 从零开始可以先看合订本第 4 页。认清三根爻线后，再读第 9 页的两组互卦。想跟着程序复算，选择梅花易数，切到教学模式，再点「载入原例」。
 
@@ -18,9 +18,17 @@
 | [![梅花易数财运例](docs/app0.jpg)](docs/app0.jpg) | [![奇门起盘教学](docs/learn.jpg)](docs/learn.jpg) |
 | 选所问事项，一次查看结论、依据和完整盘面 | 保留输入，逐步核对原例、板书与时间点 |
 
-## 3.3.1 · 从余数找到动爻
+## 3.3.3 · 按图找课，按步复算
 
-打开「梅花易数」的图解课例，选择「报数一和七」。先把 1 和 7 相加，8 除以 6 余 2。从底部往上数，方框圈出的第二爻在下卦。把这一爻由阴改阳，艮就变成了巽。
+打开「图解课例」旁的「目录」，输入「动爻」就能搜索本卷的课名、步骤和正文。选中课例后，点图下的编号直接跳到想复习的那一步。
+
+[![梅花易数图解目录，按缩略图选择课例](docs/shelf.jpg)](docs/shelf.jpg)
+
+PDF 的[分卷目录](docs/page3.jpg)可直接跳到基础、课例和原课索引。正文页脚的「本卷目录」带你回到当前卷，「返回目录」回到全书入口。
+
+### 从余数找到动爻
+
+打开「梅花易数」的图解课例，选择「报数一和七」。先把 1 和 7 相加，8 除以 6 余 2。从底部往上数，朱红框圈出的第二爻在下卦。把这一爻由阴改阳，艮就变成了巽。
 
 | 第 8 页 · 定位动爻 | 手机端 · 图解课例 |
 |:---:|:---:|
@@ -46,10 +54,10 @@
 
 | 平台 | 下载 | 打开方式 |
 | --- | --- | --- |
-| 单文件网页 | [离线 HTML](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang.html) | 下载后用浏览器打开，已内嵌运行资源 |
-| Windows | [EXE 3.3.1](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Windows-3.3.1.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
-| Android | [APK 3.3.1](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Android-3.3.1.apk) | Android 8.0 起，需要较新的系统 WebView |
-| Linux | [tar.gz 3.3.1](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Linux-3.3.1.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
+| 单文件网页 | [离线 HTML](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang.html) | 下载后用浏览器打开，已内嵌运行资源 |
+| Windows | [EXE 3.3.3](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Windows-3.3.3.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
+| Android | [APK 3.3.3](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Android-3.3.3.apk) | Android 8.0 起，需要较新的系统 WebView |
+| Linux | [tar.gz 3.3.3](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Linux-3.3.3.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
 
 [从源码构建](app/BUILD.md) · [版本记录与校验值](https://github.com/zhe293/guanxiang-skill/releases)
 
@@ -100,7 +108,7 @@
 
 ## 图解研习本 · 147 页
 
-[下载合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Complete.pdf)　｜　[查看书稿与绘图源码](book/)
+[下载合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Complete.pdf)　｜　[查看书稿与绘图源码](book/)
 
 正文由音频转写、课件文字识别和课例复算整理。新版 PDF 去掉了全部 342 张视频截图，改用可缩放的矢量图、表格和分步说明。每卷末尾保留分集摘要，点标题从头看，点时间回看片段。应用教学模式仍保留原课图像供对照。
 
@@ -114,7 +122,7 @@
 
 ### 下载分册
 
-[梅花易数](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Vol01.pdf)　·　[阳宅风水](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Vol02.pdf)　·　[道传小六壬](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Vol03.pdf)　·　[子平八字](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Vol04.pdf)　·　[奇门遁甲](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Vol05.pdf)　·　[麻衣神相](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.1/Guanxiang-Vol06.pdf)
+[梅花易数](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Vol01.pdf)　·　[阳宅风水](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Vol02.pdf)　·　[道传小六壬](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Vol03.pdf)　·　[子平八字](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Vol04.pdf)　·　[奇门遁甲](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Vol05.pdf)　·　[麻衣神相](https://github.com/zhe293/guanxiang-skill/releases/download/v3.3.3/Guanxiang-Vol06.pdf)
 
 ## 安装技能
 

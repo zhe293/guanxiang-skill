@@ -23,6 +23,7 @@ python build.py
 ```powershell
 python -m pip install Pillow PyMuPDF
 python build.py dist
+python check_navigation.py dist
 python export_steps.py
 python embed_pages.py dist/Guanxiang-Complete.pdf
 ```

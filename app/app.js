@@ -380,6 +380,54 @@ function pick(i,example=false){
  else calc()
 }
 let atlasBooks, atlasImages, atlasVolume=-1, atlasPos=0
+function drawSteps(steps){
+ const row=$('stepNav')
+ row.replaceChildren(...steps.map(([name],i)=>{
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.title=name
+  btn.setAttribute('aria-label','第'+(i+1)+'步　'+name)
+  btn.setAttribute('aria-current',i===atlasPos?'step':'false')
+  btn.textContent=String(i+1).padStart(2,'0')
+  btn.onclick=()=>{showAtlas(i-atlasPos);row.children[i].focus({preventScroll:true})}
+  return btn
+ }))
+}
+function openShelf(){
+ $('shelfTitle').textContent=V[v][0]+' · 图解目录'
+ $('shelfQuery').value=''
+ fillShelf()
+ $('shelf').showModal()
+ $('shelfGrid').scrollTop=0
+}
+function fillShelf(){
+ const term=$('shelfQuery').value.trim().toLowerCase()
+ const list=$('shelfGrid')
+ list.replaceChildren()
+ atlasBooks[v].forEach(([name,steps],i)=>{
+  if(term&&!(name+steps.map(([h,t])=>h+t).join('')).toLowerCase().includes(term))return
+  const item=document.createElement('button')
+  const img=document.createElement('img')
+  img.src='data:image/png;base64,'+atlasImages[steps[0][2]]
+  img.alt=''
+  const label=document.createElement('strong')
+  label.textContent=name
+  const info=document.createElement('span')
+  info.textContent=String(i+1).padStart(2,'0')+'　/　'+steps.length+' 步'
+  if(i===$('atlasMenu').selectedIndex)item.setAttribute('aria-current','true')
+  item.append(img,info,label)
+  item.onclick=()=>{
+   $('atlasMenu').selectedIndex=i
+   showAtlas(null)
+   $('shelf').close()
+   $('atlas').scrollIntoView({block:'nearest'})
+   $('atlasMenu').focus({preventScroll:true})
+  }
+  list.append(item)
+ })
+ if(!list.childElementCount)list.textContent='本卷没有匹配的课例，试试换一个关键词。'
+}
+
 function showAtlas(delta=0){
  if(!$('atlasData'))return
  if(!atlasBooks)[atlasBooks,atlasImages]=JSON.parse($('atlasData').textContent)
@@ -399,6 +447,7 @@ function showAtlas(delta=0){
  $('atlasHead').textContent=title
  $('atlasBody').textContent=body
  $('atlasCount').textContent=(atlasPos+1)+' / '+steps.length
+ drawSteps(steps)
  $('atlasProgress').max=steps.length
  $('atlasProgress').value=atlasPos+1
  $('atlasPrev').disabled=atlasPos===0
