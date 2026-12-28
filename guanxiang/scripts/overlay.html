@@ -1,11 +1,18 @@
 <!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>观象笔记 · 图上研习</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f3f3f1;color:#202020;font:16px/1.65 "Microsoft YaHei",sans-serif}header{background:#161616;color:white;padding:20px 5%;font:24px KaiTi,serif}main{max-width:1040px;margin:auto;padding:14px}button,select,input{padding:8px;font:inherit;border:1px solid #aaa;border-radius:5px;background:white}button{cursor:pointer}#save{background:#a2251c;color:white}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}canvas{display:block;width:100%;touch-action:none;cursor:crosshair}article{margin:10px 0;background:white;border-left:4px solid #9d2419;padding:10px 16px}p{margin:4px 0}small{color:#555}input{max-width:100%}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f3f1;color:#202020;font:16px/1.65 "Microsoft YaHei",sans-serif}header{background:#161616;color:white;padding:20px 5%;font:24px KaiTi,serif}main{max-width:1040px;margin:auto;padding:14px}button,select,input{padding:8px;font:inherit;border:1px solid #aaa;border-radius:5px;background:white}button{cursor:pointer}#save{background:#a2251c;color:white}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}canvas{display:block;width:100%;touch-action:none;cursor:crosshair}article{margin:10px 0;background:white;border-left:4px solid #9d2419;padding:10px 16px}p{margin:4px 0}small{color:#555}input{max-width:100%}body.reading #description:not(:empty){background:white;border-left:4px solid #a2251c;padding:14px 18px;margin:12px 0;font-size:18px;line-height:1.85}summary{cursor:pointer;padding:12px 0;font-weight:bold}</style>
 <header>观象笔记　/　图上研习</header><main><b id=title></b><p id=description></p>
 <nav><select id=tool><option value=brush>涂抹</option><option value=oval>圈选</option><option value=arrow>箭头</option><option value=box>方框</option></select><input id=label placeholder="补充说明（选填）" size=16><button id=undo>撤销</button><button id=redo>重做</button><button id=toggle>查看原图</button><button id=save>导出 PNG</button></nav>
 <canvas id=board></canvas><div id=notes></div><small>标注仅保存在当前页面。导出前请确认隐私信息。本页内含原图，请勿把涂抹当作隐私遮挡。</small></main>
 <script>
 const cfg=MARK_DATA,marks=cfg.marks,redo=[],im=new Image(),$=s=>document.getElementById(s),c=$('board'),g=c.getContext('2d')
 $('title').textContent=cfg.title||'图上标注';$('description').textContent=cfg.summary||''
+if(cfg.faceReading===true){
+ document.body.classList.add('reading')
+ const panel=document.createElement('details'),caption=document.createElement('summary')
+ caption.textContent='展开部位与课例说明'
+ panel.ontoggle=()=>caption.textContent=panel.open?'收起部位与课例说明':'展开部位与课例说明'
+ $('notes').before(panel);panel.append(caption,$('notes'))
+}
 let W,H,r,active=null,hidden=false
 const cols=['#b22218','#115c77','#814412','#48408a']
 function mark(m,i){
@@ -37,6 +44,10 @@ $('redo').onclick=()=>{if(redo.length)marks.push(redo.pop());draw()}
 $('toggle').onclick=()=>{hidden=!hidden;$('toggle').textContent=hidden?'显示标注':'查看原图';draw()}
 $('save').onclick=()=>{
  let o=document.createElement('canvas'),t=o.getContext('2d'),n=Math.max(16,Math.round(W/52)),lines=[]
+ if(!hidden&&cfg.faceReading===true&&cfg.summary){
+  const chars=Array.from(cfg.summary),count=Math.max(1,Math.floor(W/n)-3)
+  for(let k=0;k<chars.length;k+=count)lines.push([chars.slice(k,k+count).join(''),'#202020'])
+ }
  if(!hidden)for(const [i,m] of marks.entries()){let s=(i+1)+'  '+m.label+'  '+(m.note||'');for(let k=0;k<s.length;k+=46)lines.push([s.slice(k,k+46),cols[i%4]])}
  o.width=W;o.height=H+(lines.length?lines.length*n*1.6+n:0);t.fillStyle='white';t.fillRect(0,0,W,o.height);t.drawImage(c,0,0);t.font=n+'px sans-serif';lines.forEach(([s,col],i)=>{t.fillStyle=col;t.fillText(s,n,H+n*1.6*(i+1),W-2*n)})
  o.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='观象标注.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})

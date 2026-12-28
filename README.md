@@ -76,9 +76,11 @@ PDF 的[分卷目录](docs/page3.jpg)可直接跳到基础、课例和原课索�
 | 奇门遁甲 | 九宫全盘、值符值使、旬空驿马、暗干、取宫、四害、五盘与厨房方位 | P134、P148、P152–168 |
 | 麻衣神相 | 按部位查传统宫名与原图，不采集人脸 | P114–123 |
 
-### Skill 3.2 · 多法合参
+### Skill 3.2.4 · 白话解读与多法合参
 
-[下载合参版 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/v3.2.0/guanxiang-skill-3.2.zip) · [参数和示例](guanxiang/SKILL.md#多法合参)
+[下载 Skill 3.2.4 离线包](https://github.com/zhe293/guanxiang-skill/releases/download/skill-v3.2.4/guanxiang-skill-3.2.4-offline.zip) · [参数和示例](guanxiang/SKILL.md#多法合参)
+
+看相时默认用一小段白话说明传统寓意，多张照片合并解读。标注页先显示摘要，点击「展开部位与课例说明」可查看细节。只想了解某个术语时，也可以直接用文字提问。
 
 试问「$guanxiang 以公历 2017 年 9 月 28 日 20:43 起问婚姻，三法互证，列出分歧」。支持办事、财运、婚姻和住宅。梅花、小六壬和奇门分别列依据，八字与实测朝向作背景。标签是对照约定，不能证明预测准确性。应用可分别复算，自动合参由 Skill 提供。PDF 第 146–147 页有同题对读示例。
 
@@ -129,7 +131,7 @@ PDF 的[分卷目录](docs/page3.jpg)可直接跳到基础、课例和原课索�
 AI 技能独立于应用。它由多模态助手识别文字、日期或图片位置，调用本地脚本排盘和生成标注页面。应用与 Skill 共用场景算法。修改 app/app.js 后执行 `python tools/sync.py` 和 `node --test tests/smoke.cjs`。
 
 
-需要可读取图片的多模态助手，以及 Node.js 18 或更高版本。下载 [主分支 ZIP](https://github.com/zhe293/guanxiang-skill/archive/refs/heads/main.zip)，解压后将其中的 **guanxiang** 文件夹复制到 Codex 技能目录。无需 npm install。
+需要可读取图片的多模态助手，以及 Node.js 18 或更高版本。下载 [Skill 3.2.4 离线包](https://github.com/zhe293/guanxiang-skill/releases/download/skill-v3.2.4/guanxiang-skill-3.2.4-offline.zip)，解压后将其中的 **guanxiang** 文件夹复制到 Codex 技能目录。无需 npm install。
 
 - Windows 使用 `%USERPROFILE%\.codex\skills\guanxiang\`
 - macOS 和 Linux 使用 `~/.codex/skills/guanxiang/`
