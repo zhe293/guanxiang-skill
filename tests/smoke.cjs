@@ -110,3 +110,21 @@ test('合参保留同向和分歧，区分出生时间与到宅时间',()=>{
  assert.equal(y.rows[0].evidence.length,3)
  }
 })
+
+test('P102 月干正财不能照抄年干规则，P107 年支不能跨柱取印与食伤',()=>{
+ const run=date=>read({method:'bazi',topic:6,date,time:'10:00'})[0].results.bazi.reading
+ assert.match(run('1990-01-07'),/月干正财 · P102，.*?月支未藏食神或伤官/)
+ assert.match(run('1993-03-07'),/年柱组合尚缺年支正印、年支食伤/)
+ assert.match(run('1994-06-01'),/年支同藏正印与食伤，四支见刃煞/)
+ assert.match(run('1991-04-06'),/刃煞与月藏正印并见/)
+ assert.match(run('1991-04-06'),/完整十二长生/)
+})
+test('小六壬分题速断与奇门课例',()=>{
+ const r=read({method:'liuren',date:'2019-06-18',time:'10:00',kind:1})[0].results.liuren.reading
+ assert.match(r,/P57.*行人/)
+ const q=topic=>read({method:'qimen',date:'2017-09-28',time:'20:43',topic})[0].results.qimen.reading
+ assert.match(q(0),/天干火土同局，地支水土同局/)
+ assert.match(q(0),/P148/)
+ assert.match(q(2),/P166 · 离九复算/)
+ assert.doesNotMatch(q(1),/P166 · 离九复算/)
+})

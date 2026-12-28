@@ -13,3 +13,5 @@ python build.py
 - build.py 使用矢量路径和文字绘制插图。tables.json 保存二十四山九区表与寻物口诀。
 - examples.json 保存分步演算和合参例题。进阶章节同时读取 ../guanxiang/references/advanced.md。
 - index.json 以课程编号为键，每条记录包括题名、两个回看时间（秒）和摘要。来源为白静羽课程 BV1kK4y1Y7n3。时间点供复习定位，转写及课件识别未逐句人工校对。
+
+- handbook.txt 保存分卷表格、分步算法与自测。guides.txt 保存分卷复习和辨析。3.2 版合订本 153 页，合参两页只收在合订本中。

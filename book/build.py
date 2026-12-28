@@ -45,7 +45,7 @@ def pg(label,c=paper):
  global p
  p=d.new_page(width=595,height=842);rect(0,0,595,842,c)
  if not label:return
- text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.0',10,grey,0,1)
+ text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.2',10,grey,0,1)
  for y in [50,792]:stroke((47,y),(548,y),line,.65)
  text(47,815,'返回目录',10,red);text(548,815,'%03d'%len(d),11,ink,0,1)
  jump(44,799,110,822,'contents')
@@ -209,7 +209,7 @@ def cover(v):
   pts=[(0,842)]+[(x,543+i*42+32*math.sin(x/83+i)+11*math.sin(x/23+i)+5*math.sin(x/9)+2*math.cos(x/2)) for x in range(596)]+[(595,842)]
   p.draw_polyline(pts,color=None,fill=C(['313b3c','364141','424949','515959','5a6261','707774'][i]))
  stroke((49,73),(546,73),grey)
- text(49,57,'白 静 羽   /   传 统 文 化 课 程',11,light);text(546,57,'图 解 本     3.0',11,light,0,1)
+ text(49,57,'白 静 羽   /   传 统 文 化 课 程',11,light);text(546,57,'图 解 本     3.2',11,light,0,1)
  for r in [53,69,105,130,138]:circle(297,258,r,grey)
  for i in range(96):stroke(polar(i,96,121 if i%4 else 114,297,258),polar(i,96,129,297,258),light,.55)
  for i,b in enumerate(['101','000','110','111','010','001','100','011']):
@@ -250,6 +250,28 @@ def extra(v):
   pg(vol[v]);heading('六十甲子，按序号找干支','P84–85 / P138')
   table([['旬首']+[str(i) for i in range(1,11)]]+[['甲'+zhi[o%12]]+['甲乙丙丁戊己庚辛壬癸'[j]+zhi[(o+j)%12] for j in range(10)] for o in range(0,60,10)],46,167,506,260,True,11.5,True)
   sections([('第 24 位怎样查','先扣去前两行的二十位。在第三行找第四列，得到丁亥。这就是 P85 原例算出序号之后的查表步骤。'),('倒过来找旬首','若时柱是壬戌，先到第九列找壬。沿着这一列找到壬戌，再向左读行首，得到甲寅。壬戌在六十甲子中列第五十九位。'),('计数从一开始','首项甲子记一。第十项是癸酉，第十一项回到甲干，支却已经走到戌。整除六十时用末项癸亥，不另设第零格。')],477)
+def manual(v,stage):
+ for l in read('handbook.txt').splitlines():
+  vi,r,title,intro,data,*tail=l.split('|')
+  if int(vi)!=v or (r if r in ['起步','自测'] else '补表')!=stage:continue
+  rows=[s.split() for s in data.split(';')]
+  assert len(set(map(len,rows)))==1 and len(tail)==6,title
+  pg(vol[v]);heading(title,r);toc.append([2,title,len(d)])
+  targets=re.findall(r'P(\d+)',r)
+  if targets:
+   n=int(targets[-1] if r.startswith('P58、P61') else targets[0])
+   stamp=re.search(r'(\d+):(\d+)',r);sec=int(stamp[1])*60+int(stamp[2]) if stamp else 0
+   p.insert_link({'kind':2,'from':z.Rect(42,66,375,93),'uri':f'https://www.bilibili.com/video/BV1kK4y1Y7n3/?p={n}&t={sec}'})
+  end=para(intro,157,12.5)
+  y=max(206,end+6);ht=min(220,max(134,len(rows)*30))
+  table(rows,47,y,502,ht,True,12 if len(rows[0])<8 else 11,True)
+  sections(list(zip(tail[::2],tail[1::2])),y+ht+36)
+def revision(v):
+ for l in read('guides.txt').splitlines():
+  vi,title,*tail=l.split('|')
+  if int(vi)!=v:continue
+  pg(vol[v]);heading(title,'分卷复习与自测');toc.append([2,title,len(d)])
+  sections(list(zip(tail[::2],tail[1::2])),172,782)
 def build(ids,whole):
  global d,links,toc,p
  d=z.open();links=[];toc=[];targets={'contents':1};contents=[];index=[]
@@ -258,6 +280,7 @@ def build(ids,whole):
   name=vol[v];first=len(d);targets[v]=first;contents.append((v,first));toc.append([1,name,first+1])
   if v:pg(name)
   a=len(d)
+  manual(v,"起步")
   for row in chapters:
    if int(row[0])!=v:continue
    _,ref,title,lead,key,*rest=row;pg(name);heading(title,ref)
@@ -269,10 +292,13 @@ def build(ids,whole):
   for number in range(before,len(d)):
    title=next(span['text'] for block in d[number].get_text('dict')['blocks'] for row in block.get('lines',[]) for span in row['spans'] if span['size']>19)
    toc.append([2,title,number+1])
+  manual(v,"补表")
   b=len(d)
   for vi,t,r,rows in examples:
    if vi==v:readpage(v,t,r,rows);toc.append([2,t,len(d)])
+  manual(v,"自测")
   if not v:continue
+  revision(v)
   c=len(d)
   keys=[q for q in courses if lo[v]<=int(q)<=hi[v]]
   for start in range(0,len(keys),7):
@@ -292,8 +318,13 @@ def build(ids,whole):
   for j,(title,m) in enumerate([('图解基础与速查',a),('课例与组合推演',b),('原课分集索引',c)]):
    y=175+j*35;text(49,y,title,14,red);text(537,y,'%03d'%(m+1),13,red,0,1);jump(46,y-18,546,y+4,m)
   picks=[(t,n) for lvl,t,n in toc if lvl==2 and first+1<n<=c]
+  if len(picks)>22:
+   for j,(t,n) in enumerate(picks):
+    count=(len(picks)+1)//2;x=47+258*(j//count);y=295+(j%count)*min(33,446/max(count-1,1))
+    text(x,y,t,11.5,m=211);text(x+242,y,'%03d'%n,10,red,0,1);stroke((x,y+9),(x+242,y+9),line,.45);jump(x,y-15,x+243,y+6,n-1)
+   continue
   for j,(t,n) in enumerate(picks):
-   y=294+j*min(41,460/max(len(picks)-1,1));text(48,y,'%02d'%(j+1),10,grey);text(86,y,t,13,m=405);text(538,y,'%03d'%n,11,grey,0,1);stroke((48,y+10),(547,y+10),line,.5);jump(45,y-16,548,y+6,n-1)
+   y=294+j*min(41,460/max(len(picks)-1,1));text(48,y,'%02d'%(j+1),10,grey);text(86,y,t,13,m=405);text(538,y,'%03d'%n,11,grey,0,1);stroke((48,y+10),(547,y+10),line,.5);jump(45,y-12,548,y+4,n-1)
  p=d[1];heading('从哪里开始读','观象笔记     /     阅读目录')
  para('先读图解，再拿一张白纸复算。朱色标出正在比较的位置。书内页码和视频编号分开使用，P 后面的数字始终对应原视频分集。',164)
  for j,(v,k) in enumerate(contents):
