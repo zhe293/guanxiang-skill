@@ -93,3 +93,20 @@ test('P43、98、101、110 及起年边界',()=>{
  assert.throws(()=>engine.run({...x,annual:2100}))
  assert.match(engine.run({...x,date:'1988-06-12',annual:2025})[0].results.bazi.reading,/辰查天喜在巳年，2025年相合/)
 })
+
+test('合参保留同向和分歧，区分出生时间与到宅时间',()=>{
+ const x={method:'compare',scene:'婚姻',date:'2017-09-28',time:'20:43'}
+ const r=read(x).rows[0]
+ assert.deepEqual(r.common[0].methods,['梅花','奇门'])
+ assert.match(r.contrast,/迟缓/)
+ assert.equal(read({...x,time:null}).rows.length,13)
+ const h={...x,scene:'住宅',face:'午'}
+ assert.equal(read(h).rows[0].evidence.length,2)
+ assert.equal(read({...h,arrival:true}).rows[0].evidence.length,3)
+ assert.equal(read({...h,arrival:{date:'2020-01-01',time:'13:00'}}).rows[0].charts.liuren.date,'2020-01-01')
+ for(const scene of ['财运','办事']){
+ const y=read({...x,scene,birth:{date:'1980-02-14',time:'09:30'},annual:2020})
+ assert.equal(y.extra.birth.pillars[2],'丁巳')
+ assert.equal(y.rows[0].evidence.length,3)
+ }
+})

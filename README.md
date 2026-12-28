@@ -38,6 +38,12 @@
 | 奇门遁甲 | 九宫全盘、值符值使、旬空驿马、暗干、取宫、四害、五盘与厨房方位 | P152–168 |
 | 麻衣神相 | 按部位查传统宫名与原图，不采集人脸 | P114–123 |
 
+### Skill 2.5 · 多法合参
+
+[下载合参版 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/skill-v2.5.0/guanxiang-skill-2.5.zip) · [参数和示例](guanxiang/SKILL.md#多法合参)
+
+试问「$guanxiang 以公历 2017 年 9 月 28 日 20:43 起问婚姻，三法互证，列出分歧」。支持办事、财运、婚姻和住宅。梅花、小六壬和奇门分别列依据，八字与实测朝向作背景。标签是对照约定，不能证明预测准确性。应用和 PDF 仍为 2.4。
+
 ### 2.4 进阶组合
 
 [进阶讲义全文](guanxiang/references/advanced.md) · [下载独立 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/guanxiang-skill-2.4.zip)

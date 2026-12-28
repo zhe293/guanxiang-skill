@@ -5,6 +5,7 @@ function compute(v,solar,opts={}){
  let l=solar?.getLunar(),p=l?.getBaZi(),m=Math.abs(l?.getMonth()),d=l?.getDay(),h=p?zhi.indexOf(p[3][1])+1:0,y=l?zhi.indexOf(l.getYearZhi())+1:0,s='',answer
  const val=k=>opts[k]??(k==='mode'?1:0)
  const explain=(result,detail,reading,lesson)=>{answer={result,detail,reading:clean(reading),lesson}}
+ let facts
  if(v===0){
  let a=val('mode')===2?+opts.a:(y+m+d)%8||8,b=val('mode')===2?+opts.b:(y+m+d+h)%8||8
  if(val('mode')!==2)s+='<p>年支、月、日相加为 '+(y+m+d)+'，加时支后为 '+(y+m+d+h)+'。除八取数得 '+a+'、'+b+'。</p>'
@@ -20,6 +21,7 @@ function compute(v,solar,opts={}){
  const seq=[U,idx(raw.slice(1,4)),idx(raw.slice(2,5)),B]
  const code=n=>(wx.indexOf(tr(n)[1])-wx.indexOf(tr(T)[1])+5)%5
  const sense=n=>interpretations[topic===8?4:topic][code(n)]
+ if([0,1,2,8].includes(topic))facts={code:code(B),reason:tr(T)+'为体，变'+tr(B)+'，'+rel(B)+'，'+sense(B),obstacles:seq.slice(0,3).filter(n=>code(n)===3).length}
  const stages=topic>=4&&topic<=7?null:seq.map((n,j)=>'<div class="stage"><b>'+['起初','过程一','过程二','结果'][j]+'</b><span>'+tr(n)+' · '+rel(n).split('，')[0]+'</span><span>'+sense(n)+'</span></div>').join('')
  const seasons=[...new Set(seq.filter(n=>[3,4].includes(code(n))))].map(n=>tr(n)+'（'+(code(n)===4?'生体':'克体')+'，'+seq.flatMap((x,i)=>x===n?[['用','下互','上互','变'][i]]:[]).join('、')+'）对应'+['','戌亥','酉','午','卯','辰巳','子','丑寅','未申'][n]+'，农历'+['','九、十','八','五','二','三、四','十一','十二、正','六、七'][n]+'月、'+['','西北','西','南','东','东南','北','东北','西南'][n]+'方')
  const blocked=seq.flatMap((n,i)=>code(n)===3?[['用卦','下互','上互','变卦'][i]+' '+tr(n)]:[])
@@ -49,6 +51,7 @@ function compute(v,solar,opts={}){
  const a=['大安','留连','速喜','赤口','小吉','空亡'],kind=val('kind'),off=kind===5?1:0,x=(m-1+(off?+opts.age:0))%6,j=(x+d-1+off)%6,k=(j+h-1+off)%6
  const last=kind===4?(k+h-1)%6:k
  const meaning=kind===0?'按日加时查寻物口诀，'+(j===k?'两者重合，单看主体':a[j]+'加'+a[k])+'，课中意为“'+findText[j][k]+'”。实际寻找请先回想最后使用的位置。':kind===1?['宜静守，先稳住手头的事','事情有拖延，留出等待的时间','有较快进展的意味','留心言语争执','小有进展，循序渐进','事情尚未落实'][k]:kind===2?['平稳安定','进展偏慢','进展较快','容易争执','较为安稳','成事较难'][k]+'。这里只是婚姻盘的传统说法。':kind===3?['家宅安定','家中多杂事','居住顺遂','家中易有口舌','相对安稳','课中视为不利'][k]+'。实际居住条件要看房屋本身。':kind===4?'主体是'+a[k]+'，从这里再数一次时辰，得到命局'+a[last]+'。主体和命局分两栏看。':'这盘从年龄落点的下一位起月，每轮先移一格，最终时辰落在'+a[k]+'。只解读计数，不推断身体状况。'
+ facts={index:k,reason:a[k]+' · '+meaning}
  explain((kind===4?'命局':'主体')+' · '+a[last],'月 '+a[x]+'　日 '+a[j]+'　时 '+a[k],meaning+liu(kind,x,j,k,last,p,a),[61,57,62,63,65,69][kind])
  s+=(off?'年龄落 '+a[(+opts.age-1)%6]+'，每轮移一位再起。':'停在上一轮落点，直接从这里起初一或子时。')+grid(['月 · 辅助\n'+a[x],'日 · 客体\n'+a[j],'时 · 主体\n'+a[k]])+(kind===4?'再起一次时辰，命局为 '+a[(k+h-1)%6]:kind===0?'日加时　'+(j===k?'重合，取主体 '+a[k]:a[j]+'加'+a[k]):'末位为 '+a[k])
  }else if(v===3){
@@ -78,7 +81,7 @@ function compute(v,solar,opts={}){
  s+='<h3>四柱与藏干 · P101</h3>'+p.map((x,i)=>'<div class="stage"><b>'+'年月日时'[i]+'柱</b><span>'+x+'</span><span>'+[...hidden[zhi.indexOf(x[1])]].map(c=>c+' · '+relation(c)).join('，')+'</span></div>').join('')
  s+='日主为 '+gan[g]+wx[g>>1]+'，比较各柱天干与日干的五行方向、阴阳。'+p.map((x,j)=>{let a=gan.indexOf(x[0]),k=((a>>1)-(g>>1)+5)%5;return '<p>'+'年月日时'[j]+'柱　'+x+'　'+(j===2?'日主':['同我','我生','我克','克我','生我'][k]+' · '+[['比肩','劫财'],['食神','伤官'],['偏财','正财'],['七杀','正官'],['偏印','正印']][k][(a^g)&1])+'</p>'}).join('')
  }else if(v===4)s+=qimen(l,p,y+m+d+h)
- return {...answer,steps:clean(s)}
+ return {...answer,steps:clean(s),...(facts?{facts}:{})}
 function qimen(l,p,total){
  const jt=l.getPrevJieQi().getName(),dir=val('dun')===1?1:val('dun')===2?-1:'夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪'.split(' ').includes(jt)?-1:1
  const seq='戊己庚辛壬癸丁丙乙',start=total%9||9,move=(c,k)=>(c-1+dir*k+90)%9+1,earth=[],sky=[],star=[],door=[],god=[],dark=[],turn=(c,k)=>cir[(cir.indexOf(c)+k+80)%8],pos=x=>x===5?2:x
@@ -114,6 +117,7 @@ function qimen(l,p,total){
  }
  const [de,doorm,st,stem]=symbols()
  const gloss=u=>god[u]+'（'+de[god[u]]+'） / '+door[u]+'门（'+doorm[door[u]]+'） / '+[...star[u]].map(c=>'天'+c+'（'+st[c]+'）').join('、')+' / 天盘'+[...sky[u]].map(c=>c+'（'+stem[c]+'）').join('、')+' / 地盘'+earth[u]+'（'+stem[earth[u]]+'）'
+ if(n===(topic===1?targets[1][1]:topic===2?day:dest))facts={palace:palace(n),door:door[n],flags,clash:((gan.indexOf(p[2][0])>>1)-(gan.indexOf(p[3][0])>>1)+5)%5===2}
  const readings=['神看整体 '+god[n],'门看事件 '+door[n]+'门','星看人物 天'+star[n],'天盘看缘由 '+sky[n],'地盘作补充 '+earth[n]]
  if(topic===1&&label.includes('五合')&&god[n]==='值符'&&star[n]==='心'&&door[n]==='开'&&sky[n]==='癸'&&earth[n]==='壬')readings.push('P165 同组课例：天心取才干，开门取开创家业。讲者以值符缓解癸、壬的不利象，不单凭一干下结论。')
  if(topic===3){
@@ -261,7 +265,8 @@ const findText=[
 ['可能自己出现','往西南找','院内或小区内','难寻','西南方','往正东找'],
 ['可能是反复忘放','难寻','在家里','可能已走远','回家里找','踪迹难寻']]
 const names=['meihua','home','liuren','bazi','qimen']
-function run(a){
+function run(a,detail=false){
+ if(a.method==='compare')return require('./compare.cjs')(a,run)
  let {date,time,method='all',calendar='solar',kind=0,age,face,len,nums}=a
  if(!['all',...names].includes(method))throw Error('未知方法')
  const topic=a.topic??0
@@ -294,7 +299,8 @@ function run(a){
   const results={}
   for(const i of methods){
    const r=compute(i,solar,{kind,age,topic,annual:a.annual})
-   results[names[i]]=times.length===1?r:[r.result,r.detail]
+   if(!detail)delete r.facts
+   results[names[i]]=detail||times.length===1?r:[r.result,r.detail]
   }
   return {date,time:t,sample:time==null,lunar:l.toString(),pillars:p,results}
  })
