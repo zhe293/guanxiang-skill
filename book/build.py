@@ -16,7 +16,7 @@ for v,section in zip([1,2,3,3,3,4,4,4,5,5,5,6],read('../guanxiang/references/adv
  assert rows
  examples.append([v,t,r,rows])
 def C(s):return tuple(i/255 for i in bytes.fromhex(s))
-ink,red,light,paper,grey,line,rose=[C(x) for x in ['262f34','aa492f','eff2f4','fffefd','536275','c9ceca','f7e7e1']]
+ink,red,light,paper,grey,line,rose=[C(x) for x in ['202020','505050','f3f3f3','ffffff','595959','cfcfcf','dddddd']]
 files=[P(os.getenv('FONT_DIR','C:/Windows/Fonts'))/x for x in ('msyh.ttc','simkai.ttf')]
 fonts=[z.Font(fontfile=str(x)) for x in files]
 def width(t,n,f=0):return fonts[f].text_length(str(t),fontsize=n)
@@ -46,7 +46,7 @@ def pg(label,c=paper):
  global p
  p=d.new_page(width=595,height=842);rect(0,0,595,842,c)
  if not label:return
- text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.3',10,grey,0,1)
+ text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.3.1',10,grey,0,1)
  for y in [50,792]:stroke((47,y),(548,y),line,.65)
  text(47,815,'返回目录',10,red);text(548,815,'%03d'%len(d),11,ink,0,1)
  jump(44,799,110,822,'contents')
@@ -68,7 +68,8 @@ def matrix(arr,x=61,y=211,w=473,h=216,hot=()):
   for j,l in enumerate(row):mid(a+w/6,b+h/6+3+(j-(len(row)-1)/2)*18,l,13 if not j else 11,red if i in hot and not j else ink,w/3-9)
 def trig(x,y,bits,w=62,step=13,hot=0):
  for j,s in enumerate(bits):
-  c=red if j+1==hot else ink
+  if j+1==hot:p.draw_rect(z.Rect(x-w/2-5,y-j*step-3,x+w/2+5,y-j*step+step*.44+3),color=ink,width=1)
+  c=ink if j+1==hot or not hot else grey
   if s=='1':rect(x-w/2,y-j*step,w,step*.44,c)
   else:
    for u in [0,.57]:rect(x-w/2+u*w,y-j*step,w*.43,step*.44,c)
@@ -214,7 +215,7 @@ def sections(rows,y,bottom=769):
 # Miniature diagrams in the margin. All drawing units are PDF points.
 plates=load('plates.json')
 bits=dict(zip('乾兑离震巽坎艮坤','111 110 101 100 011 010 001 000'.split()))
-jade=C('205562');mist=C('eaf1f3')
+jade=C('242424');mist=C('f3f3f3')
 def mini(code,x,y,hh):
  kind,s=code[0],code[1:]
  h=min(102,hh-5);u=min(1,h/87)
@@ -269,14 +270,15 @@ def mini(code,x,y,hh):
    for j in range(2 if kind=='互' else 1):
     a=x-25+j*52 if kind=='互' else x+6
     chosen=(1+j<=i<=3+j) if kind=='互' else str(i+1) in s[2:]
-    mid(a-23,cy+4,str(i+1),8.7,red if chosen else grey)
-    for dx,w in ([(-16,32)] if b[i]=='1' else [(-16,13),(3,13)]):rect(a+dx,cy,w,3,red if chosen else ink)
+    if chosen:rect(a-29,cy-5,11,11,ink)
+    mid(a-23,cy+4,str(i+1),8.7,paper if chosen else grey)
+    for dx,w in ([(-16,32)] if b[i]=='1' else [(-16,13),(3,13)]):rect(a+dx,cy,w,3,ink if chosen else line)
   label('下互  234     上互  345' if kind=='互' else '上'+s[0]+'  下'+s[1]+'   标'+s[2:]);return
  if kind=='掌':
   centers=[(-36,0),(-36,-21),(0,-21),(36,-21),(36,0),(0,0)]
   for j,(dx,dy) in enumerate(centers):
    k=str(j+1);a=x+dx;cy=y+(dy+2)*u
-   rect(a-17,cy-9*u,34,18*u,red if k==s[-1] else jade if k in s else paper)
+   rect(a-17,cy-9*u,34,18*u,ink if k==s[-1] else C("696969") if k in s else paper)
    mid(a,cy+3,['大安','留连','速喜','赤口','小吉','空亡'][j],min(10,13*u),paper if k in s else ink)
   label(' → '.join('安留速赤吉空'[int(i)-1] for i in s));return
  if kind=='向' or kind=='支' or s.startswith('时'):
@@ -364,7 +366,7 @@ def cover(v):
  pg(None,ink)
  for i in range(6):
   pts=[(0,842)]+[(x,543+i*42+32*math.sin(x/83+i)+11*math.sin(x/23+i)+5*math.sin(x/9)+2*math.cos(x/2)) for x in range(596)]+[(595,842)]
-  p.draw_polyline(pts,color=None,fill=C(['313b3c','364141','424949','515959','5a6261','707774'][i]))
+  p.draw_polyline(pts,color=None,fill=C(['3b3b3b','414141','494949','595959','626262','777777'][i]))
  stroke((49,73),(546,73),grey)
  text(49,57,'白 静 羽   /   传 统 文 化 课 程',11,light);text(546,57,'图 解 本     3.3',11,light,0,1)
  for r in [53,69,105,130,138]:circle(297,258,r,grey)
@@ -490,7 +492,7 @@ def build(ids,whole):
   for j,(t,n) in enumerate(picks):
    y=294+j*min(41,460/max(len(picks)-1,1));text(48,y,'%02d'%(j+1),10,grey);text(86,y,t,13,m=405);text(538,y,'%03d'%n,11,grey,0,1);stroke((48,y+10),(547,y+10),line,.5);jump(45,y-12,548,y+4,n-1)
  p=d[1];heading('从哪里开始读','观象笔记     /     阅读目录')
- para('先读图解，再拿一张白纸复算。朱色标出正在比较的位置。书内页码和视频编号分开使用，P 后面的数字始终对应原视频分集。',164)
+ para('先读图解，再拿一张白纸复算。方框和深浅标出正在比较的位置。书内页码和视频编号分开使用，P 后面的数字始终对应原视频分集。',164)
  for j,(v,k) in enumerate(contents):
   y=247+j*59;text(48,y,'附篇' if v==0 else '卷'+cn[v],12,red);text(114,y,vol[v] if v else '多法合参',18,ink,1);text(265,y,['同题对照与分歧','认爻、定体用、查应期','从门向到平面布局','从掌诀到重位组合','日主、十神与四柱','九宫、排盘与转宫','面部区域图识'][v],12,grey);text(538,y,'%03d'%(k+1),13,red,0,1);stroke((46,y+17),(547,y+17),line,.5);jump(45,y-20,550,y+10,k)
  if not whole:
