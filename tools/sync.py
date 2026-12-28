@@ -13,5 +13,5 @@ if 'const topic=a.topic' not in end:
  end=end.replace(" if(method==='home'){",""" const topic=a.topic??0
  if(!Number.isInteger(topic)||topic<0||topic>({meihua:7,bazi:4,qimen:3}[method]??0))throw Error('请按单项方法选择 topic')
  if(method==='home'){""").replace('mode:2,a:','mode:2,topic,a:').replace('solar,{kind,age}','solar,{kind,age,topic,annual:a.annual}').replace('facing:face,lesson:','facing:face,...house(k),lesson:')
-path.write_bytes((prefix+main+' return {...answer,steps:clean(s)}\n'+app[app.index('function qimen('):app.index('let quick=true')]+'}\n'+app[app.index('function house('):app.index('function explain(')]+end).encode())
+path.write_bytes((prefix+main+' return {...answer,steps:clean(s)}\n'+app[app.index('function qimen('):app.index('let quick=true')]+'}\n'+app[app.index('function repeatRead('):app.index('function explain(')]+end).encode())
 

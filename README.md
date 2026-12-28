@@ -4,7 +4,7 @@
 
 **六卷图解教材 · 双模式离线应用 · 多模态 AI 技能**
 
-[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.3.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
+[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.4.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
 
 </div>
 
@@ -17,9 +17,9 @@
 
 | 平台 | 下载 | 打开方式 |
 | --- | --- | --- |
-| Windows | [EXE 2.3](https://github.com/zhe293/guanxiang-skill/releases/download/v2.3.0/Guanxiang-Windows-2.3.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
-| Android | [APK 2.3](https://github.com/zhe293/guanxiang-skill/releases/download/v2.3.0/Guanxiang-Android-2.3.apk) | Android 8.0 起，需要较新的系统 WebView |
-| Linux | [tar.gz 2.3](https://github.com/zhe293/guanxiang-skill/releases/download/v2.3.0/Guanxiang-Linux-2.3.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
+| Windows | [EXE 2.4](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Windows-2.4.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
+| Android | [APK 2.4](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Android-2.4.apk) | Android 8.0 起，需要较新的系统 WebView |
+| Linux | [tar.gz 2.4](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Linux-2.4.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
 
 [从源码构建](app/BUILD.md) · [版本记录与校验值](https://github.com/zhe293/guanxiang-skill/releases)
 
@@ -38,6 +38,16 @@
 | 奇门遁甲 | 九宫全盘、值符值使、旬空驿马、暗干、取宫、四害、五盘与厨房方位 | P152–168 |
 | 麻衣神相 | 按部位查传统宫名与原图，不采集人脸 | P114–123 |
 
+### 2.4 进阶组合
+
+[进阶讲义全文](guanxiang/references/advanced.md) · [下载独立 Skill](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/guanxiang-skill-2.4.zip)
+
+- 梅花记录生体、克体在用、互、变中的位置。阳宅排除门占区并列出房间候选。麻衣神相增加相邻原图对照。
+- 小六壬按三位、双位、单神查读，附神煞盘三十组课件索引与兄弟盘条件表。
+- 子平增加事业与年份筛选、天乙、刃煞、天喜、日支与月令分判，以及十神分柱条件提示。
+- 奇门全盘逐宫列五盘象义。用神旬空时并列近空与远空去向。
+- 对照输入 1980-02-14 09:30，事业起年 2020。丁火取木、火、金，双条件年为 2064 甲申、2065 乙酉。
+
 ### 用三道原题试一遍
 
 | 原课 | 输入与选项 | 对照结果 |
@@ -46,15 +56,15 @@
 | P90 开店 | 1980-02-14 09:30 → 子平 → 流年对照 → 2020 | 丁对庚子，主运正财、辅运正官。年支按本支阴阳五行比较 |
 | P165–168 同盘换题 | 2017-09-28 20:43 → 奇门 → 婚姻 / 财运 / 住宅 | 五合癸在兑七，问财看本人离九，问厨房另查丙、壬 |
 
-规则依据原课音频转写和部分课件 OCR 整理，例题为抽检。P58 缺明确分项时标出空缺，P68 只筛重位，奇门只解释已整理的组合。尺面个别字按转写整理，家具用途按 P50 画面列举。PDF 保留 2.1 版。
+规则依据原课音频转写和部分课件 OCR 整理，例题为抽检。P58 缺明确分项时标出空缺，P68 三位优先，P73 重叠条目并列，奇门仅解读已整理的象义。尺面个别字按转写整理，家具用途按 P50 画面列举。PDF 保留正文页码，附录从第 208 页开始。
 
 | 奇门 · 五合取宫 | 八字 · 财星定位 | 小六壬 · 寻物 |
 |:---:|:---:|:---:|
 | [![奇门](docs/app4.jpg)](docs/app4.jpg) | [![四柱](docs/app3.jpg)](docs/app3.jpg) | [![寻物](docs/app2.jpg)](docs/app2.jpg) |
 
-## 墨印本 · 207 页
+## 墨印本 · 220 页
 
-[下载完整 PDF](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf) · [单独下载六卷](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.1.0)
+[下载完整 PDF](https://github.com/zhe293/guanxiang-skill/releases/download/v2.4.0/Guanxiang-Complete.pdf) · [单独下载六卷](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.4.0)
 
 | 封面 | 梅花 · 读爻 | 小六壬 · 掌诀 | 奇门 · 九宫 |
 |:---:|:---:|:---:|:---:|

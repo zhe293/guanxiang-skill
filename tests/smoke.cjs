@@ -51,3 +51,45 @@ test('P65、90、165–168 课例',()=>{
  assert.match(r.reading,[null,/P165 同组/,/太阴取暗中相助.*丁取转机/,/厨房东侧.*金克木.*厨房西南侧.*木克土/][topic])
  }
 })
+const source=fs.readFileSync(path.join(__dirname,'../guanxiang/scripts/derive.cjs'),'utf8')
+const engine=new Function('require',source.slice(0,source.indexOf('try{const data=JSON.parse'))+';return {transfer,spirit,repeatRead,run,house}')(require('module').createRequire(path.resolve(__dirname,'../guanxiang/scripts/derive.cjs')))
+test('P68、71–73 穷举三位和四位含阴阳',()=>{
+ const a=['大安','留连','速喜','赤口','小吉','空亡']
+ let n=0
+ for(let i=0;i<216;i++){
+ const ids=[i%6,Math.floor(i/6)%6,Math.floor(i/36)]
+ const t=engine.spirit(ids,a)
+ assert.equal(t.includes('检索词'),new Set(ids).size===2)
+ if(t.includes('检索词'))n++
+ }
+ assert.equal(n,90)
+ for(let i=0;i<12**4;i++){
+ const rows=[0,1,2,3].map(k=>Math.floor(i/12**k)%12).map(x=>(x<6?'阴':'阳')+a[x%6])
+ const r=engine.repeatRead(rows,a)
+ assert.doesNotMatch(r,/undefined|NaN/)
+ assert.equal(r.includes('三位优先'),a.some(t=>rows.filter(x=>x.endsWith(t)).length===3))
+ }
+ assert.match(engine.repeatRead(['阴赤口','阳大安','阳大安','阴速喜'],a),/月赤口 → 四/)
+ assert.match(engine.repeatRead(['阳速喜','阳速喜','阴速喜','阴大安'],a),/双阳速喜＋阴速喜 → 四/)
+})
+test('分宫转移互逆，P164 近远实例',()=>{
+ assert.deepEqual(engine.transfer(4),[7,2])
+ assert.deepEqual(engine.transfer(9),[6,3])
+ for(const n of [1,2,3,4,6,7,8,9])assert.equal(engine.transfer(engine.transfer(n)[0])[1],n)
+ for(let m=1;m<=12;m++)for(let h=0;h<24;h++){
+ const r=engine.run({method:'qimen',date:'2024-'+String(m).padStart(2,'0')+'-15',time:String(h).padStart(2,'0')+':30'})[0].results.qimen
+ assert.match(r.reading,/近空 → .*远空 → /)
+ assert.doesNotMatch(r.reading,/undefined|NaN/)
+ }
+})
+test('P43、98、101、110 及起年边界',()=>{
+ assert.equal(engine.house(12).entry,'南')
+ for(let k=0;k<24;k++)assert.ok(!engine.house(k).candidates.includes(engine.house(k).entry))
+ const x={method:'bazi',topic:5,date:'1980-02-14',time:'09:30',annual:2020}
+ const r=read(x)[0].results.bazi.reading
+ assert.match(r,/木、东方.*火、南方.*金、西方.*2064甲申、2065乙酉/)
+ assert.match(r,/刃煞查巳：日巳、时巳/)
+ assert.match(read({...x,topic:6})[0].results.bazi.reading,/日支藏.*年干.*月干.*时干/)
+ assert.throws(()=>engine.run({...x,annual:2100}))
+ assert.match(engine.run({...x,date:'1988-06-12',annual:2025})[0].results.bazi.reading,/辰查天喜在巳年，2025年相合/)
+})
