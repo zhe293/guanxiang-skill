@@ -4,7 +4,7 @@
 
 **六卷图解教材 · 双模式离线应用 · 多模态 AI 技能**
 
-[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.2.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
+[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.3.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
 
 </div>
 
@@ -17,9 +17,9 @@
 
 | 平台 | 下载 | 打开方式 |
 | --- | --- | --- |
-| Windows | [EXE 2.2](https://github.com/zhe293/guanxiang-skill/releases/download/v2.2.0/Guanxiang-Windows-2.2.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
-| Android | [APK 2.2](https://github.com/zhe293/guanxiang-skill/releases/download/v2.2.0/Guanxiang-Android-2.2.apk) | Android 8.0 起，需要较新的系统 WebView |
-| Linux | [tar.gz 2.2](https://github.com/zhe293/guanxiang-skill/releases/download/v2.2.0/Guanxiang-Linux-2.2.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
+| Windows | [EXE 2.3](https://github.com/zhe293/guanxiang-skill/releases/download/v2.3.0/Guanxiang-Windows-2.3.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
+| Android | [APK 2.3](https://github.com/zhe293/guanxiang-skill/releases/download/v2.3.0/Guanxiang-Android-2.3.apk) | Android 8.0 起，需要较新的系统 WebView |
+| Linux | [tar.gz 2.3](https://github.com/zhe293/guanxiang-skill/releases/download/v2.3.0/Guanxiang-Linux-2.3.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
 
 [从源码构建](app/BUILD.md) · [版本记录与校验值](https://github.com/zhe293/guanxiang-skill/releases)
 
@@ -31,12 +31,22 @@
 
 | 场景 | 简洁模式能读到什么 | 回看原课 |
 | --- | --- | --- |
-| 梅花易数 | 人事、财运、婚姻、求名、屋舍。分开看起初、两步过程、结果及卦气所对应的月份和方位 | P11–17、P20–23 |
-| 阳宅风水 | 二十四山坐向、尺面分区及小格。九区房间布局仅还原子山午向课例 | P36–43、P51 |
-| 道传小六壬 | 寻物的日加时组合，吉凶、婚姻、房宅、命盘和隔位计数 | P59–69 |
-| 子平八字 | 四柱、日主、明干与藏干十神，按财星或两种婚姻课例定位 | P84–86、P90、P95、P101 |
-| 奇门遁甲 | 九宫全盘、值符值使、旬空驿马、暗干、场景取宫和四害检查 | P152–167 |
+| 梅花易数 | 人事、财运、婚姻、求名、屋舍、家宅、坟墓、天气、房宅全过程。按题目切换取法 | P10–17、P20–23 |
+| 阳宅风水 | 二十四山向九宫吉凶平、鲁班尺小格及家具示例。九区房间布局仅还原子山午向课例 | P36–51 |
+| 道传小六壬 | 寻物、办事、婚姻的日加时组合，吉凶、婚姻、房宅、命盘和隔位计数 | P57–69 |
+| 子平八字 | 四柱、日主、明干与藏干十神，流年主辅运、合冲与十二长生 | P80、83、84–86、P90、P95、P101 |
+| 奇门遁甲 | 九宫全盘、值符值使、旬空驿马、暗干、取宫、四害、五盘与厨房方位 | P152–168 |
 | 麻衣神相 | 按部位查传统宫名与原图，不采集人脸 | P114–123 |
+
+### 用三道原题试一遍
+
+| 原课 | 输入与选项 | 对照结果 |
+|---|---|---|
+| P23 房宅 | 2019-12-02 07:30 → 梅花 → 房宅全过程 | 离火为体，用卦和上互两见坎水，末见巽木生体。只问本卦时选 P14 家宅 |
+| P90 开店 | 1980-02-14 09:30 → 子平 → 流年对照 → 2020 | 丁对庚子，主运正财、辅运正官。年支按本支阴阳五行比较 |
+| P165–168 同盘换题 | 2017-09-28 20:43 → 奇门 → 婚姻 / 财运 / 住宅 | 五合癸在兑七，问财看本人离九，问厨房另查丙、壬 |
+
+规则依据原课音频转写和部分课件 OCR 整理，例题为抽检。P58 缺明确分项时标出空缺，P68 只筛重位，奇门只解释已整理的组合。尺面个别字按转写整理，家具用途按 P50 画面列举。PDF 保留 2.1 版。
 
 | 奇门 · 五合取宫 | 八字 · 财星定位 | 小六壬 · 寻物 |
 |:---:|:---:|:---:|
@@ -54,7 +64,7 @@
 
 ## 安装技能
 
-AI 技能独立于应用。它由多模态助手识别文字、日期或图片位置，调用本地脚本排盘和生成标注页面。应用 2.2 新增的场景解读仅在应用端提供。
+AI 技能独立于应用。它由多模态助手识别文字、日期或图片位置，调用本地脚本排盘和生成标注页面。应用与 Skill 共用场景算法。修改 app/app.js 后执行 `python tools/sync.py` 和 `node --test tests/smoke.cjs`。
 
 
 需要可读取图片的多模态助手，以及 Node.js 18 或更高版本。下载 [主分支 ZIP](https://github.com/zhe293/guanxiang-skill/archive/refs/heads/main.zip)，解压后将其中的 **guanxiang** 文件夹复制到 Codex 技能目录。无需 npm install。

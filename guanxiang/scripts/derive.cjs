@@ -4,31 +4,78 @@ const grid=a=>a.join('<br>'), clean=s=>s.replace(/<button.*?<\/button>/g,'').rep
 function compute(v,solar,opts={}){
  let l=solar?.getLunar(),p=l?.getBaZi(),m=Math.abs(l?.getMonth()),d=l?.getDay(),h=p?zhi.indexOf(p[3][1])+1:0,y=l?zhi.indexOf(l.getYearZhi())+1:0,s='',answer
  const val=k=>opts[k]??(k==='mode'?1:0)
- const explain=(result,detail,reading,lesson)=>{answer={result,detail,reading,lesson}}
+ const explain=(result,detail,reading,lesson)=>{answer={result,detail,reading:clean(reading),lesson}}
  if(v===0){
  let a=val('mode')===2?+opts.a:(y+m+d)%8||8,b=val('mode')===2?+opts.b:(y+m+d+h)%8||8
  if(val('mode')!==2)s+='<p>年支、月、日相加为 '+(y+m+d)+'，加时支后为 '+(y+m+d+h)+'。除八取数得 '+a+'、'+b+'。</p>'
  let u=Math.min(a,b),r=Math.max(a,b),k=(u+r)%6||6,bits=['111','110','101','100','011','010','001','000'],raw=bits[r-1]+bits[u-1],T=k>3?r:u,U=k>3?u:r,idx=x=>bits.indexOf(x)+1,B=idx([...bits[U-1]].map((x,j)=>j===(k-1)%3?1-x:x).join('')),tr=n=>' 乾兑离震巽坎艮坤'[n]+' 金金火木木水土土'[n]
  const rel=n=>['比和，双方五行相同','体生用，主体向外付出','体克用，主体占主动','用克体，主体受到制约','用生体，外部给予支持'][(wx.indexOf(tr(n)[1])-wx.indexOf(tr(T)[1])+5)%5]
- explain('上'+tr(u)+' · 下'+tr(r),'第'+k+'爻动　'+tr(U)+'变'+tr(B),'以'+tr(T)+'为体，'+tr(U)+'为用。起初是'+rel(U)+'。变卦为'+tr(B)+'，此时是'+rel(B)+'。这里按体用关系读前后变化。',val('mode')===2?7:9)
- s+='<h3>上'+tr(u)+'　下'+tr(r)+'　动第'+k+'爻</h3>按卦序重排。'+u+'＋'+r+'＝'+(u+r)+'，除六取动爻，自下向上数。'
+ const topic=Math.max(0,val('topic')),scenario=['人事','财运','婚姻','求名','屋舍','家宅','坟墓','天气','房宅全过程'][topic]
+ const interpretations=[
+ ['彼此协调','我方耗力','事情可由我方推动','外部阻力较大','得到外部帮助'],
+ ['财势相和','有支出或损耗','小有所得','求财受阻','有进益之象'],
+ ['相处和顺','推进较难，付出偏多','能成但进展慢','关系受阻','姻缘易成'],
+ ['功名称意','付出较多，未必如愿','可成但较迟','求名遇阻','较易取得认可'],
+ ['居住平稳','有耗财之象','居住有利','居住不利','有兴旺之象']]
+ const seq=[U,idx(raw.slice(1,4)),idx(raw.slice(2,5)),B]
+ const code=n=>(wx.indexOf(tr(n)[1])-wx.indexOf(tr(T)[1])+5)%5
+ const sense=n=>interpretations[topic===8?4:topic][code(n)]
+ const stages=topic>=4&&topic<=7?null:seq.map((n,j)=>'<div class="stage"><b>'+['起初','过程一','过程二','结果'][j]+'</b><span>'+tr(n)+' · '+rel(n).split('，')[0]+'</span><span>'+sense(n)+'</span></div>').join('')
+ const seasons=[...new Set(seq.filter(n=>[3,4].includes(code(n))))].map(n=>tr(n)+'（'+(code(n)===4?'生体':'克体')+'）对应农历'+['','九、十','八','五','二','三、四','十一','十二、正','六、七'][n]+'月、'+['','西北','西','南','东','东南','北','东北','西南'][n]+'方')
+ const blocked=seq.flatMap((n,i)=>code(n)===3?[['用卦','下互','上互','变卦'][i]+' '+tr(n)]:[])
+ const counter=blocked.length?'<p>P21、23 · '+blocked.join('、')+'克体，共 '+blocked.length+' 处。'+wx[(wx.indexOf(tr(T)[1])+3)%5]+'克'+tr(T)[1]+'，课中再取'+wx[(wx.indexOf(tr(T)[1])+1)%5]+'制约前者。按下方克体卦查月、方，过月即撤是课中摆件例的条件。次数仅指盘中位置。</p>':''
+ if(topic===7){
+ const five=[T,...seq],freq=Array.from({length:8},(_,i)=>five.filter(n=>n===i+1).length),high=Math.max(...freq)
+ const clues=['晴明','阴而少雨','晴；夏季离多无坎，取烈日象','春夏多雷阵雨','风大','雨；冬季坎多无离，兼看雨雪','久雨转晴','阴天']
+ const top=freq.flatMap((f,i)=>f===high?[tr(i+1)[0]+' × '+f+' · '+clues[i]]:[])
+ explain('天时 · '+(high===1?'五卦各异':top.join(' / ')),'本卦、两互卦与变出的单卦共五项','P10 不分体用。五项为 '+five.map(tr).join('、')+'。'+(top.length>1?'出现次数相同，课中未给优先级，保留并列。':'按出现最多的卦取象。')+'季节条件需另核对，不能代替气象预报。',10)
+ }else if(topic>=4&&topic<=6){
+ const notes=[interpretations[4],['课中未单列比和','易有耗费','多吉','多凶','大吉'],['吉地','退运之象','吉','凶','兴隆之象']][topic-4]
+ explain(scenario+' · '+notes[code(U)],tr(T)+'为体，'+tr(U)+'为用','体指'+['居住者','宅主','墓主'][topic-4]+'，用指'+scenario+'。'+rel(U)+'。本题按本卦体用对读，不把互卦写成后续事件。',[17,14,16][topic-4])
+ }else  explain(scenario+' · 上'+tr(u)+'　下'+tr(r),'第'+k+'爻动　'+tr(U)+'变'+tr(B),'以'+tr(T)+'为体。按'+scenario+'占，起初'+sense(U)+'，中间两步为“'+sense(seq[1])+'”和“'+sense(seq[2])+'”，最后'+sense(B)+'。'+stages+counter+(seasons.length?'<p>应期参照 · P20、22、23<br>'+seasons.join('<br>')+'。这是卦气对应表，不能据此确定发生日期。</p>':''),topic===8?23:[12,11,13,15,17][topic])
+  s+='<h3>上'+tr(u)+'　下'+tr(r)+'　动第'+k+'爻</h3>按卦序重排。'+u+'＋'+r+'＝'+(u+r)+'，除六取动爻，自下向上数。'
  s+=grid([T,U,B,idx(raw.slice(1,4)),idx(raw.slice(2,5))].map((n,i)=>['体','用','变','下互','上互'][i]+' · '+tr(n)+'<br>'+[...bits[n-1]].reverse().map(x=>x==='1'?'━━━━':'━　━').join('<br>')))
  }else if(v===1){
  let k=val('face'),n=Math.round(+opts.len*100),r=n%4608
  let lesson=37+Math.floor(((k+13)%24)/4)
  const cm=(r/100).toFixed(2),zone='财病离义官劫害本'[Math.floor(r/576)]
- explain(comp[(k+12)%24]+'山'+comp[k]+'向','鲁班尺 · '+zone+'区第'+(Math.floor(r/144)%4+1)+'小格','背靠入户门向外看，前方是'+comp[k]+'，背后是'+comp[(k+12)%24]+'。输入长度走完'+Math.floor(n/4608)+'整轮，余'+cm+'厘米。'+(k===12?'与 P43 户型同向，图上正南是入口。':'房间位置需要另对照户型。'),lesson)
- s='<h3>'+comp[(k+12)%24]+'山'+comp[k]+'向</h3>向与山相隔十二个山位。<p><button onclick="read('+lesson+')">查对应朝向 · P'+lesson+'</button></p>'+grid(['东南','南','西南','东','中央','西','东北','北','西北'].map((x,j)=>x+(k===12?'\n'+['凶','吉 · 门','平 · 书房','凶','平 · 客厅','吉 · 卫生间','吉 · 卧室','平 · 厨房','凶'][j]:'')))+'鲁班尺每轮 46.08 cm，已满 '+Math.floor(n/4608)+' 轮，余 '+(r/100)+' cm。按左闭右开，落在「'+'财病离义官劫害本'[Math.floor(r/576)]+'」区第 '+(Math.floor(r/144)%4+1)+' 小格。'
+ const sectors=house(k)
+ const mark='财德 宝库 六合 迎福 退财 公事 牢执 孤寡 长库 劫财 官鬼 失脱 添丁 益利 贵子 大吉 顺科 横财 进益 富贵 死别 退口 离乡 财失 灾至 死绝 病临 口舌 财至 登科 进宝 兴旺'.split(' ')[Math.floor(r/144)]
+ const uses=[['入户门、客厅家具','迎福 横财 财至 大吉'],['主卧门窗、床头柜','财至 进宝 兴旺 六合'],['儿童房、学习桌','登科 贵子 大吉 益利']].filter(x=>x[1].includes(mark)).map(x=>x[0])
+
+ explain(comp[(k+12)%24]+'山'+comp[k]+'向','鲁班尺 · '+zone+'区第'+(Math.floor(r/144)%4+1)+'小格 · '+mark,'P50 · '+(uses.length?'课例列举 '+uses.join(' / '):'未列入三组家具示例')+'。'+sectors.text+'。背靠入户门向外看，前方是'+comp[k]+'，背后是'+comp[(k+12)%24]+'。输入长度走完'+Math.floor(n/4608)+'整轮，余'+cm+'厘米。'+(k===12?'与 P43 户型同向，图上正南是入口。':'房间位置需要另对照户型。'),lesson)
+ s='<h3>'+comp[(k+12)%24]+'山'+comp[k]+'向</h3>向与山相隔十二个山位。<p><button onclick="read('+lesson+')">查对应朝向 · P'+lesson+'</button></p>'+grid(['东南','南','西南','东','中央','西','东北','北','西北'].map((x,j)=>x+' · '+sectors.cells[j]+'\n'+['巽木','离火','坤土','震木','中','兑金','艮土','坎水','乾金'][j]+(k===12?'\n'+['','门','书房','','客厅','卫生间','卧室','厨房',''][j]:'')))+'P44–46 · 上南下北，对照外轮廓查缺角，再读该区五行。P47–49 · 看卧室形状、床位、陈设和房门，看厨房门是否直对入户门、卧室或卫生间，再查水火分隔、镜子与马桶位置。<br>鲁班尺每轮 46.08 cm，已满 '+Math.floor(n/4608)+' 轮，余 '+(r/100)+' cm。按左闭右开，落在「'+'财病离义官劫害本'[Math.floor(r/576)]+'」区第 '+(Math.floor(r/144)%4+1)+' 小格。'
  }else if(v===2){
  const a=['大安','留连','速喜','赤口','小吉','空亡'],kind=val('kind'),off=kind===5?1:0,x=(m-1+(off?+opts.age:0))%6,j=(x+d-1+off)%6,k=(j+h-1+off)%6
  const last=kind===4?(k+h-1)%6:k
  const meaning=kind===0?'按日加时查寻物口诀，'+(j===k?'两者重合，单看主体':a[j]+'加'+a[k])+'，课中意为“'+findText[j][k]+'”。实际寻找请先回想最后使用的位置。':kind===1?['宜静守，先稳住手头的事','事情有拖延，留出等待的时间','有较快进展的意味','留心言语争执','小有进展，循序渐进','事情尚未落实'][k]:kind===2?['平稳安定','进展偏慢','进展较快','容易争执','较为安稳','成事较难'][k]+'。这里只是婚姻盘的传统说法。':kind===3?['家宅安定','家中多杂事','居住顺遂','家中易有口舌','相对安稳','课中视为不利'][k]+'。实际居住条件要看房屋本身。':kind===4?'主体是'+a[k]+'，从这里再数一次时辰，得到命局'+a[last]+'。主体和命局分两栏看。':'这盘从年龄落点的下一位起月，每轮先移一格，最终时辰落在'+a[k]+'。只解读计数，不推断身体状况。'
- explain((kind===4?'命局':'主体')+' · '+a[last],'月 '+a[x]+'　日 '+a[j]+'　时 '+a[k],meaning,[61,57,62,63,65,69][kind])
+ explain((kind===4?'命局':'主体')+' · '+a[last],'月 '+a[x]+'　日 '+a[j]+'　时 '+a[k],meaning+liu(kind,x,j,k,last,p,a),[61,57,62,63,65,69][kind])
  s+=(off?'年龄落 '+a[(+opts.age-1)%6]+'，每轮移一位再起。':'停在上一轮落点，直接从这里起初一或子时。')+grid(['月 · 辅助\n'+a[x],'日 · 客体\n'+a[j],'时 · 主体\n'+a[k]])+(kind===4?'再起一次时辰，命局为 '+a[(k+h-1)%6]:kind===0?'日加时　'+(j===k?'重合，取主体 '+a[k]:a[j]+'加'+a[k]):'末位为 '+a[k])
  }else if(v===3){
  let g=gan.indexOf(p[2][0])
  const relation=x=>{let a=gan.indexOf(x[0]);return [['比肩','劫财'],['食神','伤官'],['偏财','正财'],['七杀','正官'],['偏印','正印']][((a>>1)-(g>>1)+5)%5][(a^g)&1]}
- explain(p.join('　'),'日主 · '+gan[g]+(g%2?'阴':'阳')+wx[g>>1],'第三柱的'+gan[g]+'代表“我”。以它为参照，年干'+p[0][0]+'是'+relation(p[0])+'，月干'+p[1][0]+'是'+relation(p[1])+'，时干'+p[3][0]+'是'+relation(p[3])+'。这里只比较明干，未计地支藏干。',86)
+ const hidden=['癸','己癸辛','甲丙戊','乙','戊乙癸','丙戊庚','丁己','己丁乙','庚壬戊','辛','戊辛丁','壬甲']
+ const targets=[[],['正财','偏财'],['正财','偏财'],['正官'],[]][val('topic')]
+ const hits=p.flatMap((x,i)=>[...(i===2?'':x[0]),...hidden[zhi.indexOf(x[1])]].map((c,j)=>targets.includes(relation(c))?'年月日时'[i]+'柱'+(i===2||j?'藏':'明')+c+'为'+relation(c):null).filter(Boolean))
+ const summaryText=targets.length?'按课中关系取'+targets.join('、')+'。'+(hits.length?hits.join('；'):'原局明干与藏干未见对应项')+'。这是十神位置，不表示实际财富或关系结果。':'第三柱的'+gan[g]+'代表“我”。年干为'+relation(p[0])+'，月干为'+relation(p[1])+'，时干为'+relation(p[3])+'。'
+ const links=[]
+ for(const [type,groups,col] of [['五合',['甲己','乙庚','丙辛','丁壬','戊癸'],0],['六合',['子丑','寅亥','卯戌','辰酉','巳申','午未'],1],['六冲',['子午','丑未','寅申','卯酉','辰戌','巳亥'],1],['三合',['申子辰','亥卯未','寅午戌','巳酉丑'],1]]){
+ groups.forEach((group,i)=>{
+ const pos=[...group].map(c=>p.flatMap((x,j)=>x[col]===c?['年月日时'[j]+c]:[]).join('/'))
+ if(pos.every(Boolean))links.push(pos.join('、')+' · '+type+(col===0?'（对应'+'土金水木火'[i]+'）':type==='三合'?'水木火金'[i]+'局':''))
+ })
+ }
+ const start=zhi.indexOf('亥午寅酉寅酉巳子申卯'[g])
+ const phases=p.map((x,i)=>'年月日时'[i]+x[1]+' · '+['长生','沐浴','冠带','临官','帝旺','衰','病','死','墓','绝','胎','养'][((zhi.indexOf(x[1])-start)*(g%2?-1:1)+12)%12])
+ let yearText=''
+ if(val('topic')===4){
+ const year=+opts.annual
+ if(!Number.isInteger(year)||year<1901||year>2099)throw Error('对照年份限 1901–2099')
+ const stem=gan[(year-4)%10],z=(year-4)%12,aux='壬己甲乙戊丁丙己庚辛戊癸'[z]
+ yearText='<p>P90 · '+year+' 年 '+stem+zhi[z]+'。以日干'+gan[g]+'比外，年干'+stem+'为主运（'+relation(stem)+'），年支'+zhi[z]+'按本支阴阳五行取辅运（'+relation(aux)+'）。'+(relation(stem)==='正财'&&relation(aux)==='正官'?'原课开店例把正财解作勤劳所得，把正官解作经营受规章约束。此组合不能预测盈亏。':'')+'这里按整年名义干支，不以藏干替代年支。仅供课例复盘。</p>'
+ }
+ explain(p.join('　'),'日主 · '+gan[g]+(g%2?'阴':'阳')+wx[g>>1],yearText+summaryText+'<p>P80、83 · '+(links.join('；')||'未见完整五合、六合、六冲或三合')+'。只列组合，不据此认定合化。</p><p>P100 · 日干从'+zhi[start]+'长生，'+(g%2?'逆':'顺')+'数。'+phases.join('，')+'。日支看自身，月支看月令。阶段名不指身体状况。</p>',[86,90,95,95,90][val('topic')])
+ s+='<h3>四柱与藏干 · P101</h3>'+p.map((x,i)=>'<div class="stage"><b>'+'年月日时'[i]+'柱</b><span>'+x+'</span><span>'+[...hidden[zhi.indexOf(x[1])]].map(c=>c+' · '+relation(c)).join('，')+'</span></div>').join('')
  s+='日主为 '+gan[g]+wx[g>>1]+'，比较各柱天干与日干的五行方向、阴阳。'+p.map((x,j)=>{let a=gan.indexOf(x[0]),k=((a>>1)-(g>>1)+5)%5;return '<p>'+'年月日时'[j]+'柱　'+x+'　'+(j===2?'日主':['同我','我生','我克','克我','生我'][k]+' · '+[['比肩','劫财'],['食神','伤官'],['偏财','正财'],['七杀','正官'],['偏印','正印']][k][(a^g)&1])+'</p>'}).join('')
  }else if(v===4)s+=qimen(l,p,y+m+d+h)
  return {...answer,steps:clean(s)}
@@ -42,10 +89,67 @@ function qimen(l,p,total){
  let u=turn(src,k),r=turn(to,k);sky[r]=earth[u]+(u===2?earth[5]:'');star[r]=' 蓬芮冲辅禽心柱任英'[u]+(u===2?'禽':'');door[turn(dest,k)]=' 休死伤杜 开惊生景'[u];god[turn(to,dir*k)]=['值符','腾蛇','太阴','六合','白虎','玄武','九地','九天'][k]
  }
  for(let k=0;k<9;k++)dark[move(ds,k)]=seq[(seq.indexOf(tg)+k)%9]
- const el=' 水土木木土金金土火',me={开:'金',惊:'金',休:'水',生:'土',死:'土',伤:'木',杜:'木',景:'火'}[door[dest]],forced=(wx.indexOf(el[dest])-wx.indexOf(me)+5)%5===2
- explain((dir===1?'阳':'阴')+'遁'+start+'局 · 甲'+zhi[head]+'旬','天'+' 蓬芮冲辅禽心柱任英'[from]+'星在'+to+'宫　'+door[dest]+'门在'+dest+'宫','值使'+door[dest]+'门属'+me+'，落'+dest+'宫属'+el[dest]+'。'+(forced?'门克宫，按课中规则构成门迫。':'门不克宫，这扇门不构成门迫。')+'旬空为'+empty.map(x=>zhi[x]).join('')+'，驿马在'+zhi[horse]+'。这只检查值使门，整盘还要选用神。',162)
- return '<h3>'+(dir===1?'阳':'阴')+'遁'+start+'局　甲'+zhi[head]+'遁'+hide+'</h3>年支、月、日、时支合计 '+total+'，除九取局。最近节气为'+jt+'。<p>旬空 '+empty.map(x=>zhi[x]).join('')+'，驿马 '+zhi[horse]+'。值符天'+' 蓬芮冲辅禽心柱任英'[from]+'落'+to+'宫，值使'+door[dest]+'门落'+dest+'宫。</p>'+grid(num.map(n=>'<b>'+n+'宫 '+(god[n]||'中五')+'</b>\n'+(n===5?'寄坤':star[n]+' · '+door[n]+'门')+'\n天'+(sky[n]||'—')+' 地'+earth[n]+'\n暗'+dark[n]+(empty.some(x=>home[x]===n)?' ○':'')+(home[horse]===n?' 马':'')))+'○ 为旬空。暗干起于 '+ds+' 宫。天、地、暗分别指天盘干、地盘干和暗干。'
+ const el=' 水土木木土金金土火'
+
+ const topic=Math.max(0,val('topic')), palace=n=>' 坎坤震巽中乾兑艮离'[n]+n+'宫'
+ function locate(pillar){
+  const [g,z]=pillar
+  const key=g==='甲'?seq[(12-zhi.indexOf(z))%12/2]:g
+  return cir.find(n=>sky[n].includes(key))
+ }
+ const day=locate(p[2]),pair='己庚辛壬癸甲乙丙丁戊'[gan.indexOf(p[2][0])]
+ const targets=[
+ [['值使',dest],['值符',to]],
+ [['本人 · '+p[2][0],day],['五合 · '+pair,locate(pair==='甲'?('甲'+zhi[head]):pair)]],
+ [['本人 · '+p[2][0],day]],
+ [['主卧 · '+p[0][0],locate(p[0])],['大门',dest],['灶 · 丙',locate('丙')],['水 · 壬',locate('壬')],['卫生间 · 癸',locate('癸')]]
+ ][topic]
+ const examine=([label,n])=>{
+ const flags=[],element={开:'金',惊:'金',休:'水',生:'土',死:'土',伤:'木',杜:'木',景:'火'}[door[n]]
+ if((wx.indexOf(el[n])-wx.indexOf(element)+5)%5===2)flags.push('门迫')
+ if(empty.some(x=>home[x]===n))flags.push('旬空')
+ for(const g of sky[n]){
+ if(({戊:3,己:2,庚:8,辛:9,壬:4,癸:4})[g]===n)flags.push(g+'击刑')
+ if(({2:'甲癸',4:'壬辛',6:'乙丙戊',8:'丁己庚'})[n]?.includes(g))flags.push(g+'入墓')
+ }
+ const readings=['神看整体 '+god[n],'门看事件 '+door[n]+'门','星看人物 天'+star[n],'天盘看缘由 '+sky[n],'地盘作补充 '+earth[n]]
+ if(topic===1&&label.includes('五合')&&god[n]==='值符'&&star[n]==='心'&&door[n]==='开'&&sky[n]==='癸'&&earth[n]==='壬')readings.push('P165 同组课例：天心取才干，开门取开创家业。讲者以值符缓解癸、壬的不利象，不单凭一干下结论。')
+ if(topic===3){
+ const e=gan.indexOf(earth[n])>>1
+ readings.splice(0,5,'八神 '+god[n]+'，地盘 '+earth[n]+wx[e])
+ if(label.startsWith('灶')||label.startsWith('水'))readings.push('P168 · 若另判此宫有煞，再查厨房'+['','北','西南','东','东南','','西北','西','东北','南'][n]+'侧，按'+wx[(e+3)%5]+'克'+wx[e]+'取象。不能仅凭落宫判凶。')
+ }
+ if(topic===2)readings.push(...[god[n]==='太阴'&&'太阴取暗中相助',door[n]==='死'&&'死门取财务困难',star[n].includes('禽')&&'天禽取统筹者',sky[n].includes('戊')&&'戊取决策失误',sky[n].includes('丁')&&'丁取转机',earth[n]==='庚'&&'庚取阻力'].filter(Boolean))
+ return '<div class="stage"><b>'+label+'</b><span>'+palace(n)+' · '+door[n]+'门</span><span>'+god[n]+' / 天'+star[n]+' / 天'+sky[n]+'地'+earth[n]+'<br>'+(flags.join('、')||'四害未见')+'<br>'+readings.join(' · ')+'</span></div>'
+ }
+ const context=['先看值使门与值符星的落点。','日干代表本人，按天干五合找配对的另一干。'+(pair==='甲'?'甲按时旬所遁之干代查。':''),'按原例取日干所在宫。先读四害，再以神看整体、星看人物、门看事件。','P167 先比时干'+p[3][0]+'和日干'+p[2][0]+'，'+(((gan.indexOf(p[2][0])>>1)-(gan.indexOf(p[3][0])>>1)+5)%5===2?'时克日，课中列为不利。':'未见时克日。')+'再看八神，遇凶神才合参地盘。按主卧、大门、厨房水火与卫生间分别取宫。这里是盘中取象，不代表实际户型。'][topic]
+ explain((dir===1?'阳':'阴')+'遁'+start+'局 · 甲'+zhi[head]+'旬','天'+' 蓬芮冲辅禽心柱任英'[from]+'星在'+to+'宫　'+door[dest]+'门在'+dest+'宫',context+targets.map(examine).join('')+'<p>旬空 '+empty.map(x=>zhi[x]).join('')+' · 驿马 '+zhi[horse]+'。四害按 P162—164 的门、天盘干和空支检查。</p>',[162,165,166,167][topic])
+  return '<h3>'+(dir===1?'阳':'阴')+'遁'+start+'局　甲'+zhi[head]+'遁'+hide+'</h3>年支、月、日、时支合计 '+total+'，除九取局。最近节气为'+jt+'。<p>旬空 '+empty.map(x=>zhi[x]).join('')+'，驿马 '+zhi[horse]+'。值符天'+' 蓬芮冲辅禽心柱任英'[from]+'落'+to+'宫，值使'+door[dest]+'门落'+dest+'宫。</p>'+grid(num.map(n=>'<b>'+n+'宫 '+(god[n]||'中五')+'</b>\n'+(n===5?'寄坤':star[n]+' · '+door[n]+'门')+'\n天'+(sky[n]||'—')+' 地'+earth[n]+'\n暗'+dark[n]+(empty.some(x=>home[x]===n)?' ○':'')+(home[horse]===n?' 马':'')))+'○ 为旬空。暗干起于 '+ds+' 宫。天、地、暗分别指天盘干、地盘干和暗干。'
 }
+}
+function house(k){
+ // P37–42 以壬山丙向起，每课四向。九宫数字按洛书，未列为平。
+ const [good,bad]=['921/6784','978/346','978/346','2518/7','98/7634','98/7634','345/976','765/3421','765/3421','456/92718','456/3921','456/3921','918/764','921/346','921/346','2568/349','283/61','283/61','213/976','789/1342','789/1342','647/9213','6534/19','6534/19'][(k+13)%24].split('/')
+ const cells=num.map(n=>good.includes(n)?'吉':bad.includes(n)?'凶':'平')
+ const names=['东南','南','西南','东','中央','西','东北','北','西北']
+ return {cells,text:['吉','凶','平'].map(c=>c+'位 '+names.filter((_,i)=>cells[i]===c).join('、')).join('；')}
+}
+function liu(kind,x,j,k,last,p,a){
+ if(kind===4){
+ if(!p)return ' 需完整公历时间才能核对干支阴阳。'
+ const rows=[x,j,k,last].map((n,i)=>'阳阴'[gan.indexOf(p[Math.min(i+1,3)][0])%2]+a[n])
+ const pairs=['阳大安','阴留连','速喜','赤口','小吉','空亡'].filter(t=>rows.filter(r=>r.endsWith(t)).length>=2)
+ return '<p>P65–66 · 月、日、时干依次定阴阳，命局随时干。'+rows.map((r,i)=>['辅助','客体','主体','命局'][i]+r).join('，')+'。</p>P68 · '+(pairs.length?'重位候选 '+pairs.join('、')+'。三位以上另查原课。':'未见所列重位。')+'大安查双阳，留连查双阴。'
+ }
+ if(kind!==1&&kind!==2)return ''
+ if(j===k)return ' 日时重合，P58 未另列组合。'
+ const row=['|办事欠周全/婚期稍缓|自己发起/自己提亲|推进不顺/有分离象|事情由己/婚事可成|诸事不顺/',
+ '办事有分歧/有喜事，先苦后甜||自己做主/有诚意|/有分离象|暂缓提议/|/有分歧',
+ '平安/可成|/暂难谈定||需外出/多走动|/有人提亲|/有分歧',
+ '有险阻/较难|有困难/|防争议/取决于自己||主动提起/难成|/难成',
+ '两全/当日可定|有反复/有人阻挠|从头开始/可成|外出办理/有难处||/再考虑',
+ '欠周全/重归于好|困难较多/重新商定|反观自身/有定数|有争议/难定|有猜疑/有喜事|'][j].split('|')[k].split('/')[kind-1]
+ return '<p>P58 · '+a[j]+'加'+a[k]+'（日为客，时为主）。'+(row?'合看取“'+row+'”。':'该项未提取到明确断语，保留单神解释。')+'</p>'
 }
 const findText=[
 ['多在家里','往西北找','当日可见','不易找回','未出家门','踪迹难寻'],
@@ -54,21 +158,22 @@ const findText=[
 ['往东北找','难寻','很快有着落','往西尽早找','位置不明','难寻'],
 ['可能自己出现','往西南找','院内或小区内','难寻','西南方','往正东找'],
 ['可能是反复忘放','难寻','在家里','可能已走远','回家里找','踪迹难寻']]
-
 const names=['meihua','home','liuren','bazi','qimen']
 function run(a){
  let {date,time,method='all',calendar='solar',kind=0,age,face,len,nums}=a
  if(!['all',...names].includes(method))throw Error('未知方法')
+ const topic=a.topic??0
+ if(!Number.isInteger(topic)||topic<0||topic>({meihua:8,bazi:4,qimen:3}[method]??0))throw Error('请按单项方法选择 topic')
  if(method==='home'){
   if(!comp.includes(face)||face.length!==1)throw Error('请提供准确的二十四山向字')
   let k=comp.indexOf(face)
-  if(len==null)return {mountain:comp[(k+12)%24],facing:face,lesson:37+Math.floor(((k+13)%24)/4)}
+  if(len==null)return {mountain:comp[(k+12)%24],facing:face,...house(k),lesson:37+Math.floor(((k+13)%24)/4)}
   if(!Number.isFinite(len)||len<0)throw Error('长度须为非负厘米数')
   return compute(1,null,{face:k,len})
  }
  if(nums){
   if(method!=='meihua'||!Array.isArray(nums)||nums.length!==2||!nums.every(x=>Number.isInteger(x)&&x>=1&&x<=8))throw Error('报数需要两个1到8的整数')
-  return compute(0,null,{mode:2,a:nums[0],b:nums[1]})
+  return compute(0,null,{mode:2,topic,a:nums[0],b:nums[1]})
  }
  if(!/^\d{4}-\d\d-\d\d$/.test(date)||!['solar','lunar'].includes(calendar))throw Error('请提供完整公历或农历日期')
  let [Y,M,D]=date.split('-').map(Number)
@@ -86,7 +191,7 @@ function run(a){
   let solar=Solar.fromYmdHms(Y,M,D,...t.split(':').map(Number),0),l=solar.getLunar(),p=l.getBaZi()
   const results={}
   for(const i of methods){
-   const r=compute(i,solar,{kind,age})
+   const r=compute(i,solar,{kind,age,topic,annual:a.annual})
    results[names[i]]=times.length===1?r:[r.result,r.detail]
   }
   return {date,time:t,sample:time==null,lunar:l.toString(),pillars:p,results}

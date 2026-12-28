@@ -25,3 +25,29 @@ test('标注输出及防覆盖',t=>{
  assert.ok(html.includes('data:image/png;base64,'));assert.ok(!html.includes('<script>bad()'))
  assert.notEqual(exe('annotate',args).status,0)
 })
+
+test('P10、14、23 分题取法',()=>{
+ for(let topic=0;topic<9;topic++){
+ const r=read({method:'meihua',topic,date:'2019-12-02',time:'07:30'})[0].results.meihua
+ assert.doesNotMatch(JSON.stringify(r),/undefined|NaN/)
+ if(topic===7)assert.match(r.reading,/不分体用/)
+ if(topic===5)assert.doesNotMatch(r.reading,/过程一/)
+ if(topic===8)assert.match(r.reading,/共 2 处。水克火，课中再取土/)
+ }
+})
+test('P37–42 二十四向逐宫覆盖、P50 尺面',()=>{
+ for(const face of '壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥'){
+ const r=read({method:'home',face})
+ assert.match(r.cells.join(''),/^[凶吉平]{9}$/)
+ if(face==='午')assert.equal(r.cells.join(''),'凶吉平凶平吉吉平凶')
+ }
+ assert.match(read({method:'home',face:'午',len:4.4}).detail,/迎福/)
+})
+test('P65、90、165–168 课例',()=>{
+ assert.match(read({method:'liuren',date:'2019-09-12',time:'16:30',kind:4})[0].results.liuren.reading,/阴留连.*阳速喜.*阳小吉.*阳大安/)
+ assert.match(read({method:'bazi',date:'1980-02-14',time:'09:30',topic:4,annual:2020})[0].results.bazi.reading,/主运（正财）.*辅运（正官）/)
+ for(const topic of [1,2,3]){
+ const r=read({method:'qimen',date:'2017-09-28',time:'20:43',topic})[0].results.qimen
+ assert.match(r.reading,[null,/P165 同组/,/太阴取暗中相助.*丁取转机/,/厨房东侧.*金克木.*厨房西南侧.*木克土/][topic])
+ }
+})

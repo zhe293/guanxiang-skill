@@ -4,7 +4,7 @@
 int WINAPI wWinMain(HINSTANCE h,HINSTANCE prev, PWSTR cmd,int show){
  WCHAR dst[32768],args[32768]; DWORD n=GetEnvironmentVariableW(L"LOCALAPPDATA",dst,32000);
  if(!n||n>=32000)return 1;
- wcscat(dst,L"\\GuanxiangStudy");CreateDirectoryW(dst,NULL);wcscat(dst,L"\\study-v22.html");
+ wcscat(dst,L"\\GuanxiangStudy");CreateDirectoryW(dst,NULL);wcscat(dst,L"\\study-v23.html");
  HRSRC r=FindResourceW(h,MAKEINTRESOURCEW(11),RT_RCDATA);
  DWORD size=SizeofResource(h,r),w=0;void *buf=LockResource(LoadResource(h,r));
  HANDLE f=CreateFileW(dst,GENERIC_WRITE,0,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
