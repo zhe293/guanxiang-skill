@@ -2,6 +2,12 @@
 
 把日期、日历截图、手写笔记、面部示意图或住宅环境照片交给支持视觉输入和本地工具的 AI。模型提取时间与图上坐标，随包脚本负责换历、按课例推演和画标注。两条路径可以独立使用。
 
+## 教材与应用下载
+
+[全部文件与六本分册](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.1.0)
+
+[207 页合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf) · [Windows 2.1](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Windows-2.1.exe) · [Android 2.0](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Android-2.0.apk) · [Linux 2.0](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Linux-2.0.tar.gz)
+
 ## 安装
 
 需要可读取图片的多模态助手，以及 Node.js 18 或更高版本。下载 [主分支 ZIP](https://github.com/zhe293/guanxiang-skill/archive/refs/heads/main.zip)，解压后将其中的 **guanxiang** 文件夹复制到 Codex 技能目录。无需 npm install。
