@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>观象笔记 · 图上研习</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f3f1;color:#202020;font:16px/1.65 "Microsoft YaHei",sans-serif}header{background:#161616;color:white;padding:20px 5%;font:24px KaiTi,serif}main{max-width:1040px;margin:auto;padding:14px}button,select,input{padding:8px;font:inherit;border:1px solid #aaa;border-radius:5px;background:white}button{cursor:pointer}#save{background:#a2251c;color:white}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}canvas{display:block;width:100%;touch-action:none;cursor:crosshair}article{margin:10px 0;background:white;border-left:4px solid #9d2419;padding:10px 16px}p{margin:4px 0}small{color:#555}input{max-width:100%}</style>
+<header>观象笔记　/　图上研习</header><main><b id=title></b><p id=description></p>
+<nav><select id=tool><option value=brush>涂抹</option><option value=oval>圈选</option><option value=arrow>箭头</option><option value=box>方框</option></select><input id=label placeholder="补充说明（选填）" size=16><button id=undo>撤销</button><button id=redo>重做</button><button id=toggle>查看原图</button><button id=save>导出 PNG</button></nav>
+<canvas id=board></canvas><div id=notes></div><small>标注仅保存在当前页面。导出前请确认隐私信息。本页内含原图，请勿把涂抹当作隐私遮挡。</small></main>
+<script>
+const cfg=MARK_DATA,marks=cfg.marks,redo=[],im=new Image(),$=s=>document.getElementById(s),c=$('board'),g=c.getContext('2d')
+$('title').textContent=cfg.title||'图上标注';$('description').textContent=cfg.summary||''
+let W,H,r,active=null,hidden=false
+const cols=['#b22218','#115c77','#814412','#48408a']
+function mark(m,i){
+ const pts=m.points.map(([x,y])=>[x*W/1000,y*H/1000]),[x,y]=pts[0],[u,v]=pts[pts.length-1],color=cols[i%4]
+ g.save();g.lineJoin=g.lineCap='round';g.beginPath();g.strokeStyle=color;g.lineWidth=r*.16
+ if(m.type==='oval')g.ellipse((x+u)/2,(y+v)/2,Math.abs(u-x)/2,Math.abs(y-v)/2,0,0,Math.PI*2)
+ if(m.type==='box')g.rect(x,y,u-x,v-y)
+ if(m.type==='brush'){g.lineWidth=r*1.65;g.globalAlpha=.36;g.moveTo(x,y);for(let [a,b] of pts)g.lineTo(a,b)}
+ if(m.type==='arrow'){g.moveTo(x,y);g.lineTo(u,v);for(let t of [-.5,.5]){let a=Math.atan2(v-y,u-x)+t;g.moveTo(u,v);g.lineTo(u-r*Math.cos(a),v-r*Math.sin(a))}}
+ if(m.type==='point')g.arc(x,y,r*.35,0,7)
+ g.stroke();g.globalAlpha=1
+ let [px,py]=m.pin?[m.pin[0]*W/1000,m.pin[1]*H/1000]:[x-r,y-r]
+ px=Math.max(r+2,Math.min(W-r-2,px));py=Math.max(r+2,Math.min(H-r-2,py))
+ g.lineWidth=r*.09;g.beginPath();g.moveTo(px,py);g.lineTo(m.type==='oval'?(x+u)/2:x,m.type==='oval'?(y+v)/2:y);g.stroke()
+ g.beginPath();g.arc(px,py,r,0,7);g.fillStyle=color;g.fill();g.strokeStyle='white';g.stroke();g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.font='bold '+r*1.22+'px Arial';g.fillText(i+1,px,py);g.restore()
+}
+function draw(){
+ g.drawImage(im,0,0,W,H);$('notes').replaceChildren();if(hidden)return
+ marks.forEach((m,i)=>{mark(m,i);const el=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p');el.style.borderColor=b.style.color=cols[i%4];b.textContent=(i+1)+'　'+m.label;p.textContent=m.note||'';el.append(b,p);$('notes').append(el)})
+}
+im.onload=()=>{W=c.width=Math.round(im.width*Math.min(2,3000/Math.max(im.width,im.height)));H=c.height=Math.round(W*im.height/im.width);r=Math.min(W,H)*.031;draw()}
+im.src='SOURCE_IMAGE'
+function xy(e){let b=c.getBoundingClientRect();return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height].map(v=>Math.max(0,Math.min(1000,Math.round(v*1000))))}
+c.onpointerdown=e=>{if(hidden||active)return;c.setPointerCapture(e.pointerId);let p=xy(e);active={points:[p,p],type:$('tool').value,label:$('label').value||'补充标记'};marks.push(active);draw()}
+c.onpointermove=e=>{if(!active)return;if(active.type==='brush')active.points.push(xy(e));else active.points[1]=xy(e);draw()}
+c.onpointerup=c.onpointercancel=()=>{active=null;redo.length=0;$('label').value='';draw()}
+$('undo').onclick=()=>{if(marks.length)redo.push(marks.pop());draw()}
+$('redo').onclick=()=>{if(redo.length)marks.push(redo.pop());draw()}
+$('toggle').onclick=()=>{hidden=!hidden;$('toggle').textContent=hidden?'显示标注':'查看原图';draw()}
+$('save').onclick=()=>{
+ let o=document.createElement('canvas'),t=o.getContext('2d'),n=Math.max(16,Math.round(W/52)),lines=[]
+ if(!hidden)for(const [i,m] of marks.entries()){let s=(i+1)+'  '+m.label+'  '+(m.note||'');for(let k=0;k<s.length;k+=46)lines.push([s.slice(k,k+46),cols[i%4]])}
+ o.width=W;o.height=H+(lines.length?lines.length*n*1.6+n:0);t.fillStyle='white';t.fillRect(0,0,W,o.height);t.drawImage(c,0,0);t.font=n+'px sans-serif';lines.forEach(([s,col],i)=>{t.fillStyle=col;t.fillText(s,n,H+n*1.6*(i+1),W-2*n)})
+ o.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='观象标注.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)})
+}
+</script></html>
