@@ -1,0 +1,13 @@
+/发布/
+/assets/
+/classes/
+/study.html
+*.dex
+*.o
+*.jar
+*.apk
+*.idsig
+*.exe
+*.jks
+*.keystore
+*.local

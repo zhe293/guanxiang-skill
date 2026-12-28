@@ -1,14 +1,61 @@
-# 观象笔记 · Guanxiang Skill
+<div align="center">
 
-把日期、日历截图、手写笔记、面部示意图或住宅环境照片交给支持视觉输入和本地工具的 AI。模型提取时间与图上坐标，随包脚本负责换历、按课例推演和画标注。两条路径可以独立使用。
+# 观象笔记
 
-## 教材与应用下载
+**六卷图解教材 · 双模式离线应用 · 多模态 AI 技能**
 
-[全部文件与六本分册](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.1.0)
+[下载应用](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.2.0)　｜　[阅读合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf)　｜　[浏览源码](app/)　｜　[安装技能](#安装技能)
 
-[207 页合订本](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf) · [Windows 2.1](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Windows-2.1.exe) · [Android 2.0](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Android-2.0.apk) · [Linux 2.0](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Linux-2.0.tar.gz)
+</div>
 
-## 安装
+| 简洁模式 · 看结果 | 教学模式 · 看推导 |
+|:---:|:---:|
+| [![梅花易数财运例](docs/app0.jpg)](docs/app0.jpg) | [![奇门起盘教学](docs/learn.jpg)](docs/learn.jpg) |
+| 选所问事项，一次查看结论、依据和完整盘面 | 保留输入，逐步核对原例、板书与时间点 |
+
+## 下载与运行
+
+| 平台 | 下载 | 打开方式 |
+| --- | --- | --- |
+| Windows | [EXE 2.2](https://github.com/zhe293/guanxiang-skill/releases/download/v2.2.0/Guanxiang-Windows-2.2.exe) | 双击启动，Alt+1 / Alt+2 切换模式。未做商业代码签名 |
+| Android | [APK 2.2](https://github.com/zhe293/guanxiang-skill/releases/download/v2.2.0/Guanxiang-Android-2.2.apk) | Android 8.0 起，需要较新的系统 WebView |
+| Linux | [tar.gz 2.2](https://github.com/zhe293/guanxiang-skill/releases/download/v2.2.0/Guanxiang-Linux-2.2.tar.gz) | 解压，打开 study.html 或运行 ./start.sh |
+
+[从源码构建](app/BUILD.md) · [版本记录与校验值](https://github.com/zhe293/guanxiang-skill/releases)
+
+[查看手机竖屏预览](docs/phone.jpg)
+
+## 用原课里的问题试一次
+
+选择奇门遁甲，载入原例 **2017 年 9 月 28 日 20:43**。先问婚姻，再问住宅。同一张盘，前者从日干戊找到与它相合的癸，后者分别看主卧、大门、厨房水火和卫生间。展开完整结果可以对照每个宫。
+
+| 场景 | 简洁模式能读到什么 | 回看原课 |
+| --- | --- | --- |
+| 梅花易数 | 人事、财运、婚姻、求名、屋舍。分开看起初、两步过程、结果及卦气所对应的月份和方位 | P11–17、P20–23 |
+| 阳宅风水 | 二十四山坐向、尺面分区及小格。九区房间布局仅还原子山午向课例 | P36–43、P51 |
+| 道传小六壬 | 寻物的日加时组合，吉凶、婚姻、房宅、命盘和隔位计数 | P59–69 |
+| 子平八字 | 四柱、日主、明干与藏干十神，按财星或两种婚姻课例定位 | P84–86、P90、P95、P101 |
+| 奇门遁甲 | 九宫全盘、值符值使、旬空驿马、暗干、场景取宫和四害检查 | P152–167 |
+| 麻衣神相 | 按部位查传统宫名与原图，不采集人脸 | P114–123 |
+
+| 奇门 · 五合取宫 | 八字 · 财星定位 | 小六壬 · 寻物 |
+|:---:|:---:|:---:|
+| [![奇门](docs/app4.jpg)](docs/app4.jpg) | [![四柱](docs/app3.jpg)](docs/app3.jpg) | [![寻物](docs/app2.jpg)](docs/app2.jpg) |
+
+## 墨印本 · 207 页
+
+[下载完整 PDF](https://github.com/zhe293/guanxiang-skill/releases/download/v2.1.0/Guanxiang-Complete.pdf) · [单独下载六卷](https://github.com/zhe293/guanxiang-skill/releases/tag/v2.1.0)
+
+| 封面 | 梅花 · 读爻 | 小六壬 · 掌诀 | 奇门 · 九宫 |
+|:---:|:---:|:---:|:---:|
+| [![封面](docs/page1.jpg)](docs/page1.jpg) | [![读爻](docs/page5.jpg)](docs/page5.jpg) | [![掌诀](docs/page66.jpg)](docs/page66.jpg) | [![九宫](docs/page135.jpg)](docs/page135.jpg) |
+
+全书按原合集编号编排，含 171 课摘要和 342 张课图。点分卷目录跳到对应章节，点图旁时间回看原视频。课文由机器转写结合板书整理，未逐句人工听校。
+
+## 安装技能
+
+AI 技能独立于应用。它由多模态助手识别文字、日期或图片位置，调用本地脚本排盘和生成标注页面。应用 2.2 新增的场景解读仅在应用端提供。
+
 
 需要可读取图片的多模态助手，以及 Node.js 18 或更高版本。下载 [主分支 ZIP](https://github.com/zhe293/guanxiang-skill/archive/refs/heads/main.zip)，解压后将其中的 **guanxiang** 文件夹复制到 Codex 技能目录。无需 npm install。
 
@@ -51,3 +98,4 @@ node guanxiang/scripts/annotate.cjs photo.jpg marks.json annotated.html
 研习方法参照 [白静羽课程合集](https://www.bilibili.com/video/BV1kK4y1Y7n3/)，P 号为合集分集编号。资料为学习整理，非讲者官方产品。脚本按课程口径和明示约定复现部分算法，不能代表所有流派。面部识图用于标示传统术语位置，不根据外貌推断健康、品行或命运。风水解读不代替建筑现场评估。
 
 内含 [lunar-javascript](https://github.com/6tail/lunar-javascript) 1.8.2，作者 6tail，按其 [MIT 许可](guanxiang/scripts/LICENSE) 分发。
+
