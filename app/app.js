@@ -56,6 +56,7 @@ function calc(){
  let a=val('mode')===2?+$('a').value:(y+m+d)%8||8,b=val('mode')===2?+$('b').value:(y+m+d+h)%8||8
  if(val('mode')!==2)s+='<p>年支、月、日相加为 '+(y+m+d)+'，加时支后为 '+(y+m+d+h)+'。除八取数得 '+a+'、'+b+'。</p>'
  let u=Math.min(a,b),r=Math.max(a,b),k=(u+r)%6||6,bits=['111','110','101','100','011','010','001','000'],raw=bits[r-1]+bits[u-1],T=k>3?r:u,U=k>3?u:r,idx=x=>bits.indexOf(x)+1,B=idx([...bits[U-1]].map((x,j)=>j===(k-1)%3?1-x:x).join('')),tr=n=>' 乾兑离震巽坎艮坤'[n]+' 金金火木木水土土'[n]
+ if(typeof studyCapture==='function')studyCapture({a,b,u,r,k,bits,raw,T,U,B,y,m,d,h,mode:val('mode'),weather:val('topic')===7})
  const rel=n=>['比和，双方五行相同','体生用，主体向外付出','体克用，主体占主动','用克体，主体受到制约','用生体，外部给予支持'][(wx.indexOf(tr(n)[1])-wx.indexOf(tr(T)[1])+5)%5]
  const topic=Math.max(0,val('topic')),scenario=$('topic').value
  const interpretations=[
@@ -88,6 +89,7 @@ function calc(){
  const cm=(r/100).toFixed(2),zone='财病离义官劫害本'[Math.floor(r/576)]
  const sectors=house(k)
  const mark='财德 宝库 六合 迎福 退财 公事 牢执 孤寡 长库 劫财 官鬼 失脱 添丁 益利 贵子 大吉 顺科 横财 进益 富贵 死别 退口 离乡 财失 灾至 死绝 病临 口舌 财至 登科 进宝 兴旺'.split(' ')[Math.floor(r/144)]
+ if(typeof studyCapture==='function')studyCapture({k,n,r,zone,mark,comp,sectors})
  const uses=[['入户门、客厅家具','迎福 横财 财至 大吉'],['主卧门窗、床头柜','财至 进宝 兴旺 六合'],['儿童房、学习桌','登科 贵子 大吉 益利']].filter(x=>x[1].includes(mark)).map(x=>x[0])
 
  explain(comp[(k+12)%24]+'山'+comp[k]+'向','鲁班尺 · '+zone+'区第'+(Math.floor(r/144)%4+1)+'小格 · '+mark,'P50 · '+(uses.length?'课例列举 '+uses.join(' / '):'未列入三组家具示例')+'。'+sectors.text+'。背靠入户门向外看，前方是'+comp[k]+'，背后是'+comp[(k+12)%24]+'。输入长度走完'+Math.floor(n/4608)+'整轮，余'+cm+'厘米。'+(k===12?'与 P43 户型同向，图上正南是入口。':'房间位置需要另对照户型。'),lesson)
@@ -95,6 +97,7 @@ function calc(){
  }else if(v===2){
  const a=['大安','留连','速喜','赤口','小吉','空亡'],kind=val('kind'),off=kind===5?1:0,x=(m-1+(off?+$('age').value:0))%6,j=(x+d-1+off)%6,k=(j+h-1+off)%6
  const last=kind===4?(k+h-1)%6:k
+ if(typeof studyCapture==='function')studyCapture({a,kind,off,x,j,k,last,m,d,h,age:+$('age').value})
  const meaning=kind===0?'按日加时查寻物口诀，'+(j===k?'两者重合，单看主体':a[j]+'加'+a[k])+'，课中意为“'+findText[j][k]+'”。实际寻找请先回想最后使用的位置。':kind===1?['宜静守，先稳住手头的事','事情有拖延，留出等待的时间','有较快进展的意味','留心言语争执','小有进展，循序渐进','事情尚未落实'][k]:kind===2?['平稳安定','进展偏慢','进展较快','容易争执','较为安稳','成事较难'][k]+'。这里只是婚姻盘的传统说法。':kind===3?['家宅安定','家中多杂事','居住顺遂','家中易有口舌','相对安稳','课中视为不利'][k]+'。实际居住条件要看房屋本身。':kind===4?'主体是'+a[k]+'，从这里再数一次时辰，得到命局'+a[last]+'。主体和命局分两栏看。':'这盘从年龄落点的下一位起月，每轮先移一格，最终时辰落在'+a[k]+'。只解读计数，不推断身体状况。'
  explain((kind===4?'命局':'主体')+' · '+a[last],'月 '+a[x]+'　日 '+a[j]+'　时 '+a[k],meaning+(kind===1?quick57(k):'')+liu(kind,x,j,k,last,p,a),[61,57,62,63,65,69][kind])
  s+=(off?'年龄落 '+a[(+$('age').value-1)%6]+'，每轮移一位再起。':'停在上一轮落点，直接从这里起初一或子时。')+grid(['月 · 辅助\n'+a[x],'日 · 客体\n'+a[j],'时 · 主体\n'+a[k]])+(kind===4?'再起一次时辰，命局为 '+a[(k+h-1)%6]:kind===0?'日加时　'+(j===k?'重合，取主体 '+a[k]:a[j]+'加'+a[k]):'末位为 '+a[k])
@@ -102,6 +105,7 @@ function calc(){
  let g=gan.indexOf(p[2][0])
  const relation=x=>{let a=gan.indexOf(x[0]);return [['比肩','劫财'],['食神','伤官'],['偏财','正财'],['七杀','正官'],['偏印','正印']][((a>>1)-(g>>1)+5)%5][(a^g)&1]}
  const hidden=['癸','己癸辛','甲丙戊','乙','戊乙癸','丙戊庚','丁己','己丁乙','庚壬戊','辛','戊辛丁','壬甲']
+ if(typeof studyCapture==='function')studyCapture({p,hidden,relation})
  const targets=[[],['正财','偏财'],['正财','偏财'],['正官'],[],[],[]][val('topic')]
  const hits=p.flatMap((x,i)=>[...(i===2?'':x[0]),...hidden[zhi.indexOf(x[1])]].map((c,j)=>targets.includes(relation(c))?'年月日时'[i]+'柱'+(i===2||j?'藏':'明')+c+'为'+relation(c):null).filter(Boolean))
  const summaryText=targets.length?'按课中关系取'+targets.join('、')+'。'+(hits.length?hits.join('；'):'原局明干与藏干未见对应项')+'。这是十神位置，不表示实际财富或关系结果。':'第三柱的'+gan[g]+'代表“我”。年干为'+relation(p[0])+'，月干为'+relation(p[1])+'，时干为'+relation(p[3])+'。'
@@ -125,7 +129,7 @@ function calc(){
  s+='<h3>四柱与藏干 · P101</h3>'+p.map((x,i)=>'<div class="stage"><b>'+'年月日时'[i]+'柱</b><span>'+x+'</span><span>'+[...hidden[zhi.indexOf(x[1])]].map(c=>c+' · '+relation(c)).join('，')+'</span></div>').join('')
  s+='日主为 '+gan[g]+wx[g>>1]+'，比较各柱天干与日干的五行方向、阴阳。'+p.map((x,j)=>{let a=gan.indexOf(x[0]),k=((a>>1)-(g>>1)+5)%5;return '<p>'+'年月日时'[j]+'柱　'+x+'　'+(j===2?'日主':['同我','我生','我克','克我','生我'][k]+' · '+[['比肩','劫财'],['食神','伤官'],['偏财','正财'],['七杀','正官'],['偏印','正印']][k][(a^g)&1])+'</p>'}).join('')
  }else if(v===4)s+=qimen(l,p,y+m+d+h)
- else{let i=114+val('part'),j=[116,118,114,122,115,121,119,119,117,114][i-114];explain(N[i][0],$('part').value+' · P'+i,N[i][1]+'<p>相邻区域对照 · P'+j+' '+N[j][0]+'</p>'+N[j][1],i);summary+=pic(i,1)+'<details><summary>对照 P'+j+' 原课标记</summary>'+pic(j,1)+'</details>';s='<h3>'+N[i][0]+' · P'+i+'</h3>'+pic(i,1)+pic(j,1)}
+ else{let i=114+val('part');if(typeof studyCapture==='function')studyCapture({i,position:$('part').value});let j=[116,118,114,122,115,121,119,119,117,114][i-114];explain(N[i][0],$('part').value+' · P'+i,N[i][1]+'<p>相邻区域对照 · P'+j+' '+N[j][0]+'</p>'+N[j][1],i);summary+=pic(i,1)+'<details><summary>对照 P'+j+' 原课标记</summary>'+pic(j,1)+'</details>';s='<h3>'+N[i][0]+' · P'+i+'</h3>'+pic(i,1)+pic(j,1)}
  res.innerHTML=quick?summary+(v===5?'':'<section class="full"><h3>完整结果</h3>'+s.replace('onclick="read(', 'onclick="switchPage(false);read(')+'</section>'):s+'<section class="full"><h3>组合解读与复核</h3>'+lessonBody+'</section><p><button onclick="read('+focusLesson+')">对照本题原课 · P'+focusLesson+'</button></p>'
  const chart=res.querySelector('.grid')
  if(v===0&&chart){
@@ -146,6 +150,7 @@ function qimen(l,p,total){
  const seq='戊己庚辛壬癸丁丙乙',start=total%9||9,move=(c,k)=>(c-1+dir*k+90)%9+1,earth=[],sky=[],star=[],door=[],god=[],dark=[],turn=(c,k)=>cir[(cir.indexOf(c)+k+80)%8],pos=x=>x===5?2:x
  ;[...seq].forEach((g,k)=>earth[move(start,k)]=g)
  const a=gan.indexOf(p[3][0]),b=zhi.indexOf(p[3][1]),head=(b-a+12)%12,hide=seq[(12-head)%12/2],from=earth.indexOf(hide),tg=a?gan[a]:hide,to=pos(earth.indexOf(tg)),dest=pos(move(from,a)),src=pos(from)
+ if(typeof studyCapture==='function')studyCapture({seq,start,dir,total,earth,from,src,to,tg,hide,head})
  const empty=[(head+10)%12,(head+11)%12],home=[1,8,8,3,4,4,9,2,2,7,6,6],horse=[2,11,8,5][b%4],ds=earth[dest]===tg?5:dest
  for(let k=0;k<8;k++){
  let u=turn(src,k),r=turn(to,k);sky[r]=earth[u]+(u===2?earth[5]:'');star[r]=' 蓬芮冲辅禽心柱任英'[u]+(u===2?'禽':'');door[turn(dest,k)]=' 休死伤杜 开惊生景'[u];god[turn(to,dir*k)]=['值符','腾蛇','太阴','六合','白虎','玄武','九地','九天'][k]

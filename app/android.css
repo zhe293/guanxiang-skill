@@ -1,0 +1,213 @@
+/* Keep the book palette while fitting Android touch targets. */
+html{scroll-padding:72px 0 94px;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:92px}
+body:has(dialog[open]){overflow:hidden}
+main header,.cap,.status,#chapterIntro{display:none}
+main{margin:0;padding:0 14px 20px}
+main>*,main>article:first-of-type{max-width:720px}
+body.learn main>article:first-of-type,body.quick main>article:first-of-type{display:block}
+body aside{position:relative;inset:auto;display:block;width:100%;padding:0 16px 17px;background:#141414;border:0;border-radius:0 0 25px 25px;overflow:hidden}
+aside .brand{margin:0 auto;max-width:720px;height:63px;gap:8px;color:#fffdfa}
+.brand img{width:30px}
+.brand h1{font-size:19px;letter-spacing:2px}
+.brand .seal{display:none}
+.brand #toggle{margin-left:auto;padding:3px;gap:0;border-radius:11px;background:#ffffff18}
+.brand #toggle button{font-size:13px;padding:0 11px;min-height:36px;color:#eee}
+.brand #toggle button[aria-pressed=true]{color:var(--ink);background:#fffdfa}
+.brand #toggle svg{display:none}
+aside .hero{margin:0 -16px;padding:16px max(22px,calc(50% - 350px)) 24px;min-height:153px;border-radius:0;box-shadow:none}
+aside .hero:before{opacity:.79;background-position:center 62%}
+aside .hero:after{background:radial-gradient(circle at 57% 39%,#c44630ed 0 9px,transparent 10px),linear-gradient(#141414,transparent 26%,transparent 65%,#141414),linear-gradient(90deg,#101013fa,#171719cb 35%,#241b1914 75%)}
+aside .dial{right:max(20px,calc(50% - 325px));width:130px;filter:drop-shadow(0 2px 4px #0005)}
+aside #heading{font-size:32px;letter-spacing:4px;margin:6px 0}
+aside #desc{font-size:12px;line-height:1.6;max-width:55%;letter-spacing:0;text-wrap:initial}
+aside #modeTitle{font-size:11px;letter-spacing:2px}
+aside nav{max-width:720px;margin:6px auto 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+aside nav button{display:flex;justify-content:center;align-items:center;min-height:46px;padding:0;font-size:14px;letter-spacing:0;gap:6px;background:#ffffff0c;border:1px solid #ffffff0c;border-radius:12px}
+aside nav button:after{display:none}
+aside nav button.on{box-shadow:none}
+aside nav button svg.icon{width:18px;height:18px}
+#topline,#dock{display:flex;align-items:center;background:#fffdfa}
+#topline{position:sticky;top:0;z-index:4;border-bottom:1px solid var(--edge);height:58px;justify-content:space-between}
+#topline b{font:600 18px var(--serif);letter-spacing:1px}
+#topline button{min-height:48px;width:70px}
+#goBack{display:flex;align-items:center;padding-left:16px}
+#sectionAction{color:var(--red);font-size:14px}
+#topline svg,#dock svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#dock{position:fixed;inset:auto 0 0;z-index:5;justify-content:center;box-shadow:0 -4px 18px #39261806;border-top:1px solid var(--edge)}
+#dock button{min-height:65px;flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;letter-spacing:1px;color:var(--muted);position:relative}
+#dock button[aria-current=true]{color:var(--red);font-weight:bold}
+#dock button[aria-current=true]:before{content:'';position:absolute;top:0;border-top:3px solid;width:30px;border-radius:2px}
+html[data-page=home] #topline,html:not([data-page=home]) aside,html:not([data-page=home]) .panel,html:not([data-page=home]) #discover,html:not([data-page=result]) #result,html:not([data-page=atlas]) #atlas,html:not([data-page=library]) #library,html:not([data-page=atlas]) #lessons,html:not([data-page=home]) footer{display:none!important}
+html[data-page=library] #library,html[data-page=atlas] #lessons,html[data-page=home] #discover{display:block!important}
+body main .panel,body main #atlas,body main #result:not(:empty),body main #library,body main #lessons{margin:16px 0 0;padding:18px 16px;border-radius:18px;box-shadow:0 3px 14px #39261806}
+.panel .bar{margin-bottom:16px;padding-bottom:10px}
+.panel .bar h3,#discover h3{font-size:19px}
+.panel .action{min-height:36px;font-size:14px}
+body main .panel .inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.panel .inputs label{color:var(--muted);font-size:13px}
+.panel .inputs input,.panel .inputs select,#atlasMenu{font-size:15px;height:48px;padding-left:11px}
+.panel .inputs label:last-child:nth-child(odd){grid-column:1/-1}
+body main .panel .row{margin:0;padding-top:19px;flex-wrap:nowrap}
+body main .panel .row button{width:auto;flex:none;padding:0 14px;min-height:49px;border-radius:12px}
+body main .panel .row .go{flex:1;letter-spacing:2px}
+#inputError{color:var(--red);margin:12px 0 0;font-size:14px}
+#discover{margin-top:24px}
+#discover>div{grid-template-columns:1fr;gap:8px}
+#discover button{display:flex;gap:12px;align-items:center;min-height:54px}
+#discover b{order:1;font-size:16px}
+#discover i{order:2;margin-left:auto}
+#result{font-size:16px;line-height:1.85}
+#result .answer h2{font-size:25px;line-height:1.45}
+#result .interp{margin:18px 0 6px;padding:16px;border:0;border-radius:13px;background:#fbfaf8}
+#result .interp>b{font:600 18px var(--serif);color:var(--red)}
+#result .answer button,#reader button,#result .full button,#result>p button{display:block;width:100%;padding:11px 10px;border-radius:11px;background:var(--ink);color:white;min-height:46px}
+#result .full h3{font:600 20px var(--serif)}
+#result .grid>div{padding:13px 2px;overflow-wrap:anywhere}
+#atlas .strip{gap:6px}
+#atlas .strip button{min-height:38px}
+#atlas .strip #showSheet{padding:0 4px}
+#atlas .strip b{font-size:16px}
+body main #atlas .plate{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+#atlas .plate img{width:100%;max-width:242px;align-self:center;transform:none}
+#atlas .plate h3{font-size:21px}
+#atlas .plate p{font-size:16px;color:var(--ink)}
+#atlas #stepNav button{width:40px;height:40px}
+#list{grid-template-columns:1fr;max-height:unset}
+#list button{padding:14px;font-size:15px}
+#reader:not(:empty){margin-bottom:30px}
+#reader h3{font:600 21px/1.5 var(--serif);margin-bottom:16px}
+#reader a{display:block;padding:10px 0}
+#library h2,#lessons h2{font-size:22px}
+#library #filter{font-size:16px}
+footer{line-height:1.8}
+@media(max-width:375px){
+ aside .dial{width:109px;right:13px}
+ .brand #toggle button{padding-inline:7px;font-size:12px}
+ aside nav button{font-size:13px;gap:4px}
+ aside #heading{font-size:28px}
+ #atlas .strip{gap:3px}
+ #atlas .strip b{font-size:14px}
+ #atlas .strip button{font-size:12px;padding-inline:5px}
+ #atlas #stepNav button{width:34px;height:34px}
+}
+@media(max-width:340px){
+ aside nav button svg.icon,.brand img,#atlasCount{display:none}
+ .panel .row button svg{display:none}
+}
+@media(min-width:600px){
+ aside nav{grid-template-columns:repeat(6,1fr)}
+ body main #atlas .plate{flex-direction:row;align-items:center}
+ body main #atlas .plate img{width:36%}
+}
+@media(max-height:470px){#dock{position:static}body{padding-bottom:0}#topline{position:relative}}
+#atlas .strip{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px}
+#atlas .strip b{grid-area:1/1;font-size:18px}
+#atlas .strip #atlasCount{display:block;grid-area:2/1;font:13px/1.4 inherit;color:var(--muted)}
+#atlas .strip button{grid-row:1/3;min-height:48px}
+#atlas #stepNav button,#atlas #browse,aside nav button{min-height:48px}
+#atlas #stepNav button{width:clamp(37px,11vw,48px)}
+#atlas .strip #atlasCount{font:13px/1.4 sans-serif}
+#topline b{min-width:0;text-align:center}
+#sheet>div{flex-wrap:wrap;padding:4px 12px}
+#pageControls,#bookActions{display:flex;gap:8px;align-items:center;width:100%;padding:5px 0}
+#pageControls button{flex:none;min-height:44px}
+#pageControls button:disabled{opacity:.4}
+#jumpBook{flex:1;min-width:0;font-size:14px;height:44px;padding-left:8px;margin:0;text-overflow:ellipsis}
+#bookActions{justify-content:space-between;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--edge)}
+#bookActions button,#bookActions a{padding:10px 14px;border-radius:11px;background:var(--ink);color:white;font-size:15px;text-decoration:none}
+#bookActions a{color:var(--red);background:#fbefe9}
+/* 3.6 — keep the original paper, ink and cinnabar palette */
+aside .brand{height:auto;min-height:61px;flex-wrap:wrap;padding:7px 0}
+aside .hero{min-height:143px;padding-block:14px 19px}
+aside .hero:before{opacity:.94}
+aside .hero:after{background:radial-gradient(circle at 55% 34%,#c44630 0 8px,transparent 9px),linear-gradient(#141414,transparent 23%,transparent 77%,#141414),linear-gradient(90deg,#101013ed,#171719b3 35%,#241b1914 72%)}
+aside .dial{width:126px;right:max(18px,calc(50% - 325px));opacity:1}
+aside #heading{font:600 31px/1.4 var(--serif);letter-spacing:3px;max-width:60%;margin:4px 0}
+aside #desc{font-size:13px;max-width:55%}
+aside nav{gap:4px 6px;margin-top:0}
+aside nav button{border-color:transparent;background:none;min-height:46px;border-radius:10px}
+aside nav button.on{color:#191919;background:#fffdfa}
+aside nav button.on svg{color:var(--red)}
+body aside{padding-bottom:13px;border-radius:0 0 20px 20px}
+body main .panel{margin-top:14px;padding:15px 16px 16px}
+.panel .bar{padding-bottom:7px;margin-bottom:12px}
+body main .panel .inputs{gap:10px}
+body main .panel .row{padding-top:14px;flex-wrap:wrap}
+body main .panel .row button{padding:8px 12px}
+.panel .inputs input,.panel .inputs select{height:auto;min-height:48px;line-height:1.5;padding-block:10px}
+.panel .inputs label:has(#a),.panel .inputs label:has(#b){grid-column:auto!important}
+#resumeStudy{border-radius:12px;padding:10px 14px;margin-top:12px;border-left:3px solid var(--red)}
+#resumeStudy small{margin:0}
+#resumeStudy b{font-size:16px}
+body main #result:not(:empty){padding:0 16px 18px;margin-top:12px}
+#result .resultMast{isolation:isolate;background:linear-gradient(111deg,#141414,#2d2b29);border-radius:17px 17px 0 0;margin:0 -16px 12px;position:relative;overflow:hidden;padding:20px 17px;color:#fffdfa}
+#result .resultMast .dial{right:-26px;width:176px;opacity:.12;pointer-events:none}
+#result .resultMast small{font-size:13px;color:#eee5dc;letter-spacing:1px;display:flex;gap:8px;align-items:center}
+#result .resultMast small:before{content:'';width:9px;height:9px;border-radius:100%;background:#c44630}
+#result .resultMast h2{font:600 24px/1.5 var(--serif);color:#fffdfa;margin:7px 0 0;overflow-wrap:anywhere}
+#result .resultMast strong,#result .resultMast #jumpLine{font:500 16px/1.6 sans-serif;color:#fff0df;display:block;margin:6px 0 0}
+#result .resultMast #jumpLine{border-top:1px solid #ffffff26;padding-top:8px;min-height:40px;border-radius:0}
+#result #houseTry{display:block;width:100%;color:var(--red);background:#fbefe9;border-radius:12px;font-size:16px;min-height:46px;margin:0}
+#result #walkActions{margin-bottom:2px}
+#result .interp{margin-top:12px;padding:14px 0 0;background:none;border-top:1px solid var(--edge);border-radius:0}
+#result .interp>b{display:flex;gap:9px;align-items:center}
+#result .interp>b:before{content:'';width:3px;height:17px;background:var(--red)}
+#result .grid{gap:4px;margin:14px 0}
+#result .grid>div{padding:11px 2px;font-size:14px;line-height:1.65}
+#walk .palaces{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#walk .palaces>*{text-align:center;background:#fffdfa;border-radius:9px;font:600 17px/1.5 var(--serif);padding:8px 1px;min-height:62px;border:1px solid var(--edge)}
+#walk .palaces small{display:block;font:13px/1.6 sans-serif;color:var(--muted)}
+#walk .palaces .marked,#walk .palaces button[aria-pressed=true]{background:#fbefe9;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+#walk .palaces button[aria-pressed=true] small{color:var(--red)}
+#walk .mapSubmit button{width:100%;margin-top:9px}
+#walkArt:has(.palaces){padding:8px}
+#walk header,#topline{height:auto;min-height:56px}
+#walk #walkInput{min-width:0}
+#walk #walkIndex{display:flex;align-items:center;justify-content:space-between}
+#walk #walkTopic{font-size:22px;margin-bottom:10px}
+#walk #walkText{margin:10px 0;line-height:1.7}
+#walk #walkNav{padding-top:10px}
+#walk #walkNav button{padding:4px 1px}
+#walk #walkTools{flex-wrap:wrap}
+#walk .hex{min-width:0}
+#walkArt b{overflow-wrap:anywhere}
+#notebook .nbTabs button{line-height:1.4}
+#topline button{flex-shrink:0}
+#dock button{min-width:0;padding-inline:1px}
+@media(max-width:359px){
+ main{padding-inline:9px}
+ body aside{padding-inline:10px}
+ aside .dial{width:102px}
+ aside #heading{font-size:26px;letter-spacing:1px}
+ aside #desc{max-width:58%}
+ aside .brand h1{font-size:17px}
+ #walkContent{padding:12px}
+ #result .resultMast h2{font-size:21px}
+ body main .panel{padding:12px}
+ #bookActions{flex-wrap:wrap}
+}
+html.bigType aside #heading{font-size:23px;letter-spacing:0}
+html.bigType aside .dial{width:26%}
+html.bigType aside #desc{max-width:62%}
+html.bigType aside .brand{justify-content:center}
+html.bigType aside #toggle{margin:0 auto}
+html.bigType aside nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.bigType .panel .inputs{grid-template-columns:1fr}
+html.bigType #lessonActions,html.bigType #walkActions,html.bigType #bookActions,html.bigType .caseRow,html.bigType .panel .bar{flex-wrap:wrap}
+html.bigType #walkActions button,html.bigType #lessonActions button{flex-basis:125px}
+html.bigType #result .grid:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+html.bigType #atlas #stepNav{flex-wrap:wrap}
+html.bigType .nbTabs{grid-template-columns:repeat(2,1fr)}
+html.bigType #sectionAction{width:auto;padding:0 8px}
+html.bigType #walk .hex i{min-width:28px}
+html.bigType #walkNav{flex-wrap:wrap}
+html.bigType #walkNav button{min-width:80px}
+html.bigType #walkIndex{flex-wrap:wrap}
+html.bigType #walk #walkContent{padding:12px}
+html.bigType #walk .palaces>*{font-size:15px}
+html.bigType #walk .palaces small{font-size:12px}
+html.bigType #walk #walkText{line-height:1.55}
+html.bigType #result .grid>div{font-size:13px}
+html.bigType #walk #walkTopic{font-size:19px}
+html.bigType #notebook .nbRow{flex-wrap:wrap}

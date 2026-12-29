@@ -1,0 +1,85 @@
+:root{--serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif}
+html:not([data-page=home]) .studioBar{display:none}
+.studioBar,.studioTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.studioBar{margin:12px 0 0;border-radius:16px;background:#fffdfa;border:1px solid var(--edge);padding:5px}
+.studioBar button,#studio .studioTabs button{background:none;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;color:var(--ink);border-radius:11px;min-height:44px;padding:0}
+.studioBar svg,.studioTabs svg{width:20px;height:20px;stroke:var(--red);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#studio{border:none;border-radius:22px;background:#fffdfa;color:#191919;width:min(94vw,920px);max-width:96vw;max-height:92vh;padding:0;overscroll-behavior:contain;scroll-padding-top:70px}
+#studio::backdrop{background:#101010bc}
+.studioHead{position:sticky;top:0;background:#191919;color:white;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:6px 14px 6px 21px;font:600 19px/1.5 var(--serif);letter-spacing:3px}
+#studio button,#studio .file{border:0;min-height:44px;padding:9px 13px;border-radius:11px;background:#f3efe9;color:#231f1c;font:500 15px/1.5 sans-serif;cursor:pointer}
+#studio .file{display:inline-flex;align-items:center}
+#studio .file input{display:none}
+#studio #closeStudio{font-size:26px;padding:0 8px;color:white;background:none}
+#studio .studioTabs{margin:12px 14px 0;padding-bottom:10px;border-bottom:1px solid var(--edge)}
+#studio .studioTabs button[aria-pressed=true]{background:#f7eae5;color:var(--red)}
+#studio section{padding:18px clamp(15px,3vw,30px) 25px}
+#studio section[hidden],#studio [hidden]{display:none!important}
+#studio h2{font:600 25px/1.45 var(--serif);margin:0 0 8px}
+#studio h3{font:600 19px/1.6 var(--serif);margin:8px 0}
+#studio p,#studio .reply,#studio .asked{font-size:16px;line-height:1.8;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#studio .note,#studio #privacy,#studio #orient{color:#645e59;font-size:14px}
+#studio label{font-size:14px;color:#5b5551;display:block;min-width:0}
+#studio input,#studio select,#studio textarea{box-sizing:border-box;display:block;background:white;color:#161616;width:100%;max-width:100%;min-width:0;height:auto;min-height:46px;border-radius:10px;border:1px solid #ded8d1;margin:5px 0 12px;padding:9px 10px;font:16px/1.55 sans-serif;accent-color:var(--red)}
+#studio input[type=range]{margin:0;padding:0}
+#studio .primary{width:100%;background:#191919;color:#fffdfa;letter-spacing:1px;margin:6px 0}
+#studio details,.sourceBlock{border-top:1px solid var(--edge);padding:12px 0;margin:6px 0;background:none}
+#studio summary{font-weight:600;font-size:16px;cursor:pointer;color:var(--red);padding:5px 0}
+#studio details button{margin:4px}
+#studio .digest,#progress{margin-top:16px;padding:18px;border-radius:14px;background:linear-gradient(115deg,#151515,#34312d);color:#fffdfa}
+#studio .digest small{color:#eed3c2}
+#studio .digest h3{font-size:23px}
+#studio .tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+#studio .tools label:has(#degree){display:flex;align-items:center;gap:8px}
+#studio #degree{width:103px;margin:0}
+#studio canvas{display:block;width:100%;max-width:430px;touch-action:none;margin:auto;cursor:crosshair}
+#studio #ring{max-width:360px}
+#studio #floor{border:1px solid var(--edge);border-radius:9px}
+#studio progress{width:100%;accent-color:#bd432c}
+#studio #picture img{display:block;max-width:100%;max-height:260px;margin:10px auto}
+#studio .asked{padding:12px 15px;background:#f6efe8;border-radius:14px}
+#studio .reply{border-left:3px solid var(--red);padding-left:15px}
+#studio #aiState,#studio #planNote,.why{color:var(--red);overflow-wrap:anywhere}
+#result .caseRow{flex-wrap:wrap;gap:2px}
+#result .caseRow button{font-size:13px}
+#result .caseRow button:nth-child(n+3){color:#292421}
+@media(max-width:359px){.studioBar button,#studio .studioTabs button{flex-direction:column;gap:2px}}
+html.bigType .studioBar button,html.bigType #studio .studioTabs button{flex-direction:column;gap:2px}
+@media(min-width:740px){
+ #studio .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ #studio #houseExtra{margin-top:4px}
+ #studio #drills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+}
+@media(min-width:940px){
+ body{display:block!important;padding:0 0 98px;background:#f5f3ef}
+ body main{margin:0 auto;padding:0 26px;max-width:1050px;width:100%}
+ body main>*,body main>article:first-of-type{max-width:100%}
+ body aside{position:relative;width:100%;max-width:none;margin:0;border-radius:0;padding-bottom:14px}
+ aside .brand,aside nav{max-width:1000px}
+ aside .hero{margin:0 auto;max-width:1080px;padding:20px 46px;min-height:168px}
+ aside .hero #heading{font-size:38px}
+ aside .hero #desc{font-size:16px}
+ aside .dial{right:72px;width:162px}
+ aside nav button{font-size:16px}
+ .studioBar button,#studio .studioTabs button{font-size:16px;gap:12px}
+ body main .panel,body main #library,body main #lessons,body main #atlas{padding:24px 28px}
+ body main .panel .inputs{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ body main .panel .inputs .wide{grid-column:span 2}
+ body main .panel .inputs label:last-child:nth-child(odd){grid-column:span 2}
+ body main #result:not(:empty){padding:0 32px 32px}
+ #result .resultMast{margin:0 -32px 16px;padding:30px 34px}
+ #result .resultMast .dial{right:32px;width:216px}
+ #discover>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dock{gap:12px}
+ #dock button{flex-direction:row;gap:8px;font-size:15px;min-height:62px}
+ #dock button[aria-current=true]:before{width:90px}
+ #topline{padding-inline:max(20px,calc(50% - 495px))}
+ #result .caseRow button{font-size:15px}
+ #result .grid>div{font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background-color .17s,transform .14s}
+ button:active{transform:scale(.97)}
+ @keyframes reveal{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
+ #studio[open],#studio section:not([hidden]),html[data-page=result] #result,html[data-page=atlas] #atlas,html[data-page=library] #library{animation:reveal .2s ease-out}
+}

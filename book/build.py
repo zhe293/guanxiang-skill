@@ -46,7 +46,7 @@ def pg(label,c=paper):
  global p
  p=d.new_page(width=595,height=842);rect(0,0,595,842,c)
  if not label:return
- text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.3.3',10,grey,0,1)
+ text(47,36,'观 象 笔 记     /     '+label,10,grey);text(548,36,'图解研习本    3.3.5',10,grey,0,1)
  for y in [50,792]:stroke((47,y),(548,y),line,.65)
  text(47,815,'返回目录',10,red);text(548,815,'%03d'%len(d),11,ink,0,1)
  jump(44,799,110,822,'contents')
@@ -368,7 +368,7 @@ def cover(v):
   pts=[(0,842)]+[(x,543+i*42+32*math.sin(x/83+i)+11*math.sin(x/23+i)+5*math.sin(x/9)+2*math.cos(x/2)) for x in range(596)]+[(595,842)]
   p.draw_polyline(pts,color=None,fill=C(['29292c','343436','414143','514e4c','625e59','726b65'][i]))
  stroke((49,73),(546,73),grey)
- text(49,57,'白 静 羽   /   传 统 文 化 课 程',11,light);text(546,57,'图 解 本     3.3.3',11,light,0,1)
+ text(49,57,'白 静 羽   /   传 统 文 化 课 程',11,light);text(546,57,'图 解 本     3.3.5',11,light,0,1)
  for r in [53,69,105,130,138]:circle(297,258,r,C("c19c68") if r==130 else grey)
  for i in range(96):stroke(polar(i,96,121 if i%4 else 114,297,258),polar(i,96,129,297,258),light,.55)
  for i,b in enumerate(['101','000','110','111','010','001','100','011']):
@@ -508,7 +508,10 @@ def build(ids,whole):
   for j,(t,n) in enumerate(picks):
    y=294+j*min(41,460/max(len(picks)-1,1));text(48,y,'%02d'%(j+1),10,grey);text(86,y,t,13,m=405);text(538,y,'%03d'%n,11,grey,0,1);stroke((48,y+10),(547,y+10),line,.5);jump(45,y-12,548,y+4,n-1)
  p=d[1];heading('从哪里开始读','观象笔记     /     阅读目录')
- para('先读图解，再拿一张白纸复算。朱色与方框标出正在比较的位置。书内页码和视频编号分开使用，P 后面的数字始终对应原视频分集。',164)
+ para('点卷名进入分卷，点页脚「本卷目录」返回。朱色与方框标出关键位置。P 后是原课分集号，右下角是书页号。',164)
+ if whole:
+  rect(46,655,502,27,light)
+  text(54,673,'跟练  ·  在梅花易数选「报两个数」，输入 1 和 7，先自己找动爻，再翻第 8 页。',11.3,ink)
  for j,(v,k) in enumerate(contents):
   y=247+j*59;rect(46,y-21,43,30,light);text(55,y,'附篇' if v==0 else '卷'+cn[v],12,red);text(108,y,vol[v] if v else '多法合参',18,ink,1);text(244,y,['同题对照与分歧','认爻、定体用、查应期','从门向到平面布局','从掌诀到重位组合','日主、十神与四柱','九宫、排盘与转宫','面部区域图识'][v],12,grey);text(507,y,'%03d'%(k+1),13,red,0,1);arrow((521,y-5),(542,y-5),red,1.2);stroke((46,y+17),(547,y+17),line,.5);jump(45,y-20,550,y+10,k)
  if not whole:
@@ -523,5 +526,5 @@ def build(ids,whole):
  d.close()
 lo=[0,2,28,53,75,125,112];hi=[0,26,51,73,110,177,123]
 build([1,2,3,4,5,6,0],True)
-if not os.getenv('GX_DRAFT'):
+if not os.getenv('GX_DRAFT') and '--whole' not in sys.argv:
  for v in range(1,7):build([v],False)

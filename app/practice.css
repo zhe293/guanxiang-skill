@@ -1,0 +1,77 @@
+#lessonActions,#walkNav,#walkTools,#walkForm,#walk header{display:flex;align-items:center;gap:8px}
+#lessonActions{margin-top:12px}
+#lessonActions button,#resultWalk,#walk button{font-size:15px;border-radius:12px;padding:0 12px;min-height:46px;line-height:1.35}
+#lessonActions button,#resultWalk,#walkNav button{flex:1;background:#f6f3ee;color:var(--ink)}
+#lessonActions button:first-child,#resultWalk{color:var(--red);background:#fbefe9}
+#result #resultWalk{display:block;width:100%;margin:12px 0}
+#walk{width:min(94vw,540px);max-width:94vw;max-height:92vh;border:0;padding:0;border-radius:20px;background:#fffdfa;color:var(--ink);overscroll-behavior:contain}
+#walk::backdrop{background:#191919bf}
+body:has(#walk[open]){overflow:hidden}
+#walk header{height:56px;position:sticky;inset:0 0 auto;z-index:1;background:#191919;color:#fffdfa;justify-content:space-between;padding:0 10px 0 18px}
+#walk #exitWalk{font-size:26px}
+#walkContent{padding:18px}
+#walkIndex{color:var(--red);font-size:13px}
+#walkTopic{font:600 24px/1.5 var(--serif);margin:4px 0 16px}
+#walkArt{padding:18px 8px;border-radius:14px;background:#f6f3ee;display:flex;align-items:center;justify-content:space-evenly;gap:6px}
+#walkArt em{font:22px Georgia;color:var(--red)}
+.hex{display:flex;flex-direction:column;gap:10px;width:40%;max-width:150px}
+.hex strong{text-align:center;font:600 16px var(--serif)}
+.hex div{display:flex;align-items:center;gap:7px;height:13px}
+.hex small{width:12px;text-align:center}
+.hex i{height:9px;flex:1;background:currentColor}
+.hex i.broken{background:linear-gradient(to right,currentColor 42%,transparent 42%,transparent 58%,currentColor 58%)}
+.hex .target,.hex .target small{color:var(--red);font-weight:bold}
+.hex .target i{outline:1px solid var(--red);outline-offset:3px}
+.tileBoard{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;width:100%}
+.mathLine{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;align-items:center}
+#walkArt b{font-weight:500;text-align:center;padding:10px 6px;background:#fffdfa;border-radius:8px;font-size:15px}
+#walkArt b.lit{color:white;background:var(--red)}
+#walkText{line-height:1.9;margin:16px 0;font-size:16px}
+#walkForm input{flex:1;margin:0;font-size:17px}
+#walkForm button,#walk #walkNext{background:#191919;color:white}
+#walkFeedback{color:var(--red);margin:10px 0}
+#walkTools button{color:var(--red);padding:0 5px}
+#walkNav{margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--edge)}
+#walkNav button{padding:0 4px;font-size:14px}
+#walk button:disabled{opacity:.35}
+@media(prefers-reduced-motion:no-preference){
+ #walkArt .hex div,#walkArt b{animation:inkStep .3s both;animation-delay:calc(.14s * var(--i))}
+ @keyframes inkStep{from{opacity:.13;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+#walkActions{display:flex;gap:8px;margin:12px 0}
+#result #walkActions button{flex:1;width:auto;margin:0;border-radius:12px;font-size:15px;min-height:46px;padding:0 6px}
+#result #walkActions button:last-child{background:#f6f3ee;color:var(--ink)}
+#result #jumpLine{display:block;background:transparent;color:var(--red);margin:0;padding:0;text-align:left;font-size:16px;min-height:44px}
+#walk header{height:auto;min-height:56px;padding-block:6px;line-height:1.4}
+#walk:has(#walkForm:not([hidden]))::backdrop{background:#191919}
+#walk #mapPick button[aria-pressed=true]:before{content:'✓';font-size:.8em;margin-right:2px}
+html.bigType #walk #walkTitle{font-size:14px;text-wrap:balance}
+html.bigType #walk #exitWalk{padding:0 6px;font-size:22px}
+html.bigType #walk header{padding:4px 8px 4px 14px}
+html.bigType #walk #walkTopic{font-size:17px}
+html.bigType #walk #walkText{font-size:15px}
+html.bigType #walk #walkContent{padding:11px}
+html.bigType #walk #walkNav button{font-size:13px}
+html.bigType #walk .palaces>*{padding:4px 0}
+html.bigType #walk #walkIndex{font-size:12px}
+html.bigType #walk #walkIndex button{padding-inline:5px}
+html.bigType #lessonActions button,html.bigType #result #walkActions button{padding-inline:3px;font-size:14px;flex:1 1 110px}
+html.bigType #topline b{font-size:16px;letter-spacing:0}
+html.bigType #goBack{width:48px}
+html.bigType #resumeStudy b{font-size:15px;text-wrap:balance}
+html.bigType .panel .inputs .wide{max-width:100%}
+html.bigType #atlas .strip{grid-template-columns:1fr 1fr}
+html.bigType #atlas .strip b{grid-area:1/1}
+html.bigType #atlas .strip #atlasCount{grid-area:1/2}
+html.bigType #atlas .strip button{grid-row:2}
+html.bigType #walkArt .hex strong{line-height:1.45}
+html.bigType #walk #walkArt .hex{max-width:46%}
+html.bigType #notebook .nbHead{flex-wrap:wrap}
+html.bigType #result .resultMast h2{font-size:21px}
+html.bigType #result .resultMast{padding:14px}
+html.bigType #dock button{font-size:12px}
+#walk .palaces button[aria-pressed=true]{font-weight:bold}
+#walk .palaces small bdi{white-space:nowrap}
+html.bigType #walk .palaces small span{display:none}
+html.bigType #walk .palaces small bdi{display:block}
